@@ -16,13 +16,13 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<link rel="stylesheet" href="style.css?v=11">
 <script type="module" src="app.js?v=10"></script>
 </head>
 <body>
 <header><div class="wrap nav">
 
-<nav><a href="#replay" data-t="explore"></a><a href="#benchmark" data-t="bench"></a><a href="#tools" data-t="tools">Tools</a><a href="#evaluation" data-t="evaluation">Evaluation</a><a href="#results" data-t="results"></a><a href="#citation" data-t="cite"></a></nav>
+<nav><a href="#replay" data-t="explore"></a><a href="#results" data-t="board"></a><a href="#benchmark" data-t="bench"></a><a href="#tools" data-t="tools">Tools</a><a href="#evaluation" data-t="evaluation">Evaluation</a><a href="#citation" data-t="cite"></a></nav>
 <div class="langs" role="group" aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
 </div></header>
 <main id="top">
@@ -90,6 +90,10 @@
 <p class="caption"><span data-t="caption"></span> <a class="hands-on" href="#tools" data-t="handsOn"></a></p>
 <p class="more"><span data-t="selection"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
 </section>
+<section class="text wrap" id="results"><h2 data-t="board"></h2><p data-t="protocol"></p>
+<div class="sheet"><table><thead><tr><th data-t="agent"></th><th data-t="sr"></th><th data-t="joint"></th><th data-t="err"></th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="caption" data-t="legend"></p><p class="pass" data-t="pass3"></p>
+</section>
 <section class="text wrap" id="benchmark">
 
 <h2 data-t="heading"></h2><p data-t="intro"></p>
@@ -120,10 +124,6 @@
 <h2 data-t="evaluation">Evaluation</h2>
 <p data-t="limits"></p>
 <p data-t="scoring"></p>
-</section>
-<section class="text wrap" id="results"><h2 data-t="compare"></h2><p data-t="protocol"></p>
-<div class="sheet"><table><thead><tr><th data-t="agent"></th><th data-t="sr"></th><th data-t="joint"></th><th data-t="err"></th></tr></thead><tbody id="scores"></tbody></table></div>
-<p class="caption" data-t="legend"></p><p class="pass" data-t="pass3"></p>
 </section>
 <section class="wrap text" id="citation" aria-labelledby="citation-title">
 <h2 id="citation-title" data-t="cite">Citation</h2>
