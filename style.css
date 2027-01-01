@@ -22,6 +22,7 @@ h1 img{height:.93em;width:.93em}
 .names,.affil,.links{justify-content:center;gap:6px;flex-wrap:wrap}
 .names{font-size:19px;color:#0878cb}
 .names span{white-space:nowrap}
+.names a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
 .affil{font-size:16px;margin:6px 0 20px;gap:16px}
 .affil>span:last-child{font-size:13px;color:#68686f}
 sup{font-size:.68em;line-height:0;margin:0 .13em;color:#993722}
