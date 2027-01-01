@@ -280,7 +280,7 @@ async function load(){
   if(!paint)paint=viewport($('live'))
   if(cacheId!==id){
    const file=id+'.bin'
-   const [buf,logs,events]=await Promise.all(['models','tracks','actions'].map(k=>unpack(k+'/'+file+(k==='tracks'&&id==='MP-11'?'?orientation=2':''),ctrl.signal)))
+   const [buf,logs,events]=await Promise.all(['models','tracks','actions'].map(k=>unpack(k+'/'+file+(k==='tracks'&&id==='MP-11'?'?orientation=2':k==='models'&&id==='MP-10'?'?guards=1':''),ctrl.signal)))
    if(ctrl.signal.aborted)return
    tools=JSON.parse(new TextDecoder().decode(events))
    model?.dispose();model=rig(buf,tools)

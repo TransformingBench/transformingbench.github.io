@@ -14,7 +14,9 @@ Of 91 recorded agent trials shown here, 90 have full call histories. Kimi on MM-
 
 ## Interactive tools
 
-[Try it · MP-10](https://transformingbench.github.io/#try-it) opens the [original MP-10 V2.4 workbench](mp10/workbench.html#T1) in **Free play**. It starts in Hard T1 with 85 joints. Pick a part and drag the matching slider to move it live. The workbench includes undo, reference playback, X-ray, other difficulty levels and local import/export.
+[Try it · MP-10](https://transformingbench.github.io/#try-it) opens the [MP-10 V2.4 workbench](mp10/workbench.html#T1) in **Free play**. It starts in Hard T1 with 85 joints. Pick a part and drag the matching slider to move it live. The workbench includes undo, reference playback, X-ray, other difficulty levels and local import/export.
+
+The MP-10 replay and free-play workbench include two illustrative sliding hinges for the rear wheel covers. They follow the existing joint frames. Their dimensions are estimated. The benchmark geometry, controls, collision data, timed challenge and recorded results are unchanged.
 
 **Timed challenge** keeps an independent pose and the full tool interface. The 40-minute clock starts on the first interaction in this mode and continues while you use free play. Transform the robot into a truck with 105 joint moves. Use **Stage joint** to combine up to four axes. A collision rolls back the entire command and charges each attempted axis. **Parts** exposes the 48 part controls. **Reset** starts a fresh attempt.
 
