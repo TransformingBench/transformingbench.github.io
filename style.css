@@ -134,3 +134,7 @@ footer a{margin-left:auto;white-space:nowrap}
 .methods{margin-top:28px}
 
 @media(max-width:380px){.names{gap:4px;font-size:12px}.affil{font-size:9px;gap:5px}.langs button{padding-inline:4px}}
+
+.more,#retired{text-align:center;font-size:13px;color:var(--muted);margin-top:7px;line-height:1.6}
+.more a,#retired a{color:#1364af;text-decoration:underline;text-underline-offset:3px}
+#retired{margin:0 0 14px;padding:10px;background:#f2f6fc;border-radius:8px}

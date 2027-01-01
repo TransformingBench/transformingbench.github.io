@@ -1,4 +1,7 @@
 export const words={
+selection:['This viewer features 11 of the 50 tasks.','官网精选 11 道题。','全50課題のうち11課題を掲載しています。'],
+more:['All 50 tasks on Hugging Face (private)','完整 50 题见 Hugging Face（暂未公开）','全50課題は Hugging Face へ（非公開）'],
+outside:['This task is outside the selection. Showing MP-10 instead.','该题未列入精选回放，当前展示 MP-10。','この課題は掲載対象外のため、MP-10 を表示しています。'],
 explore:['3D replay','3D 回放','3D リプレイ'],bench:['Benchmark','基准介绍','ベンチマーク'],results:['Results','评测结果','評価結果'],
 tag:['Benchmarking Spatial Long Horizon Reason and Act with Transformers Robots in Disguise','通过变形机器人评测智能体的长程空间推理与行动能力','変形ロボットを用いた長期的な空間推論と行動の評価'],
 code:['Code','代码','コード'],dataset:['Dataset','数据集','データセット'],board:['Leaderboard','排行榜','ランキング'],

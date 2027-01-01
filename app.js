@@ -1,4 +1,4 @@
-import {words} from './words.js?v=2'
+import {words} from './words.js?v=3'
 import {unpack,rig,viewport} from './scene.js'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -216,10 +216,14 @@ $('copy').onclick=async()=>{
 }
 async function init(){
  translate()
- catalog=await fetch('catalog.json').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=3').then(r=>r.json())
+ if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
+  $('retired').hidden=false
+  query.delete('task');query.delete('arm');query.delete('attempt')
+ }
  translate()
  document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{L=langs.indexOf(el.dataset.lang);try{localStorage.setItem('lang',langs[L])}catch{}translate();url()})
- $('task').onchange=$('arm').onchange=()=>{runs(1);load()}
+ $('task').onchange=$('arm').onchange=()=>{$('retired').hidden=true;runs(1);load()}
  document.querySelectorAll('.sequence button').forEach(btn=>btn.onclick=async()=>{
   $('task').value=btn.dataset.task
   $('arm').value='gt'

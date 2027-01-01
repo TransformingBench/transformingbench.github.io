@@ -9,15 +9,15 @@
 <meta name="citation_author" content="Jingzhe Shi">
 <meta name="citation_author" content="Qinwei Ma">
 <meta name="citation_author" content="Alex Lamb">
-<meta name="description" content="Explore 50 robot transformations, play reference solutions and compare 517 agent trajectories in 3D.">
+<meta name="description" content="Explore 11 interactive 3D examples, play reference solutions and compare results across all 50 tasks.">
 <meta property="og:title" content="TransformingBench">
-<meta property="og:description" content="Can agents reason through a robot transformation? Explore 50 mechanisms in 3D.">
+<meta property="og:description" content="Can agents reason through a robot transformation? Explore 11 mechanisms in 3D.">
 <meta property="og:image" content="https://transformingbench.github.io/assets/social.png">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
-<script type="module" src="app.js?v=2"></script>
+<link rel="stylesheet" href="style.css?v=3">
+<script type="module" src="app.js?v=3"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -41,6 +41,7 @@
 </section>
 <section id="replay" class="wrap">
 <h2 data-t="explore">3D replay</h2>
+<p id="retired" hidden><span data-t="outside"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener">Hugging Face ↗</a></p>
 <div class="player" id="player">
 <div class="bar">
 <label class="select"><i data-i="box"></i><select id="task" data-label="task"></select></label>
@@ -75,6 +76,7 @@
 </div>
 </div>
 <p class="caption" data-t="caption"></p>
+<p class="more"><span data-t="selection"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
 </section>
 <section class="text wrap" id="benchmark">
 
@@ -88,11 +90,11 @@
 <button data-task="MP-10" data-step="47"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-47.webp"><span><span data-t="step"></span> 47</span></button>
 <button data-task="MP-10" data-step="73"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-73.webp"><span><span data-t="step"></span> 73</span></button>
 </div>
-<div class="sequence"><div class="source"><strong>NX-20</strong><span data-t="design"></span></div>
-<button data-task="NX-20" data-step="0"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-0.webp"><span><span data-t="step"></span> 0</span></button>
-<button data-task="NX-20" data-step="76"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-76.webp"><span><span data-t="step"></span> 76</span></button>
-<button data-task="NX-20" data-step="148"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-148.webp"><span><span data-t="step"></span> 148</span></button>
-<button data-task="NX-20" data-step="221"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-221.webp"><span><span data-t="step"></span> 221</span></button>
+<div class="sequence"><div class="source"><strong>NX-03</strong><span data-t="design"></span></div>
+<button data-task="NX-03" data-step="0"><img loading="lazy" width="440" height="340" alt="NX-03" src="assets/NX-03-0.webp"><span><span data-t="step"></span> 0</span></button>
+<button data-task="NX-03" data-step="70"><img loading="lazy" width="440" height="340" alt="NX-03" src="assets/NX-03-70.webp"><span><span data-t="step"></span> 70</span></button>
+<button data-task="NX-03" data-step="140"><img loading="lazy" width="440" height="340" alt="NX-03" src="assets/NX-03-140.webp"><span><span data-t="step"></span> 140</span></button>
+<button data-task="NX-03" data-step="210"><img loading="lazy" width="440" height="340" alt="NX-03" src="assets/NX-03-210.webp"><span><span data-t="step"></span> 210</span></button>
 </div>
 <figcaption class="caption" data-t="fig"></figcaption></figure>
 <h2 data-t="evaluation"></h2>
