@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=16'
+import {words} from './words.js?v=17'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -94,7 +94,6 @@ function markSelection(){
 }
 function translate(){
  document.documentElement.lang=langs[L]
- document.title='TransformingBench · '+t('tag')
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===langs[L]))
  document.querySelectorAll('[data-label]').forEach(el=>{el.title=t(el.dataset.label);el.setAttribute('aria-label',el.title)})
