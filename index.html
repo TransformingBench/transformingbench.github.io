@@ -16,13 +16,13 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=3">
-<script type="module" src="app.js?v=3"></script>
+<link rel="stylesheet" href="style.css?v=4">
+<script type="module" src="app.js?v=4"></script>
 </head>
 <body>
 <header><div class="wrap nav">
 
-<nav><a href="#replay" data-t="explore"></a><a href="#benchmark" data-t="bench"></a><a href="#results" data-t="results"></a><a href="#citation" data-t="cite"></a></nav>
+<nav><a href="#replay" data-t="explore"></a><a href="#benchmark" data-t="bench"></a><a href="#tools" data-t="tools">Tools</a><a href="#evaluation" data-t="evaluation">Evaluation</a><a href="#results" data-t="results"></a><a href="#citation" data-t="cite"></a></nav>
 <div class="langs" role="group" aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
 </div></header>
 <main id="top">
@@ -75,7 +75,7 @@
 <label class="select rate"><select id="speed" data-label="speed"></select></label>
 </div>
 </div>
-<p class="caption" data-t="caption"></p>
+<p class="caption"><span data-t="caption"></span> <a class="hands-on" href="#tools" data-t="handsOn"></a></p>
 <p class="more"><span data-t="selection"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
 </section>
 <section class="text wrap" id="benchmark">
@@ -97,8 +97,43 @@
 <button data-task="NX-03" data-step="210"><img loading="lazy" width="440" height="340" alt="NX-03" src="assets/NX-03-210.webp"><span><span data-t="step"></span> 210</span></button>
 </div>
 <figcaption class="caption" data-t="fig"></figcaption></figure>
-<h2 data-t="evaluation"></h2>
-<div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p></article></div>
+</section>
+<section class="text wrap" id="tools">
+<h2 data-t="tools">Tools</h2>
+<div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p><code>observe · list_parts · view · pick</code></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p><code>move_to · move_by · move_part</code></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p><code>submit · give_up</code></article></div>
+<div id="practice">
+<div class="challenge"><div><h3 data-t="cabTitle"></h3><p data-t="cabGoal"></p></div><button id="restart"><i data-i="reset"></i><span data-t="retry"></span></button></div>
+<div class="lab">
+<div class="sandbox">
+<div class="viewmodes">
+<button id="dView" data-t="viewCurrent" aria-pressed="true"></button>
+<button id="dTarget" data-t="target" aria-pressed="false"></button>
+<button id="dXray" data-t="xray" aria-pressed="false">X-ray</button>
+<button id="dReset" data-label="reset"><i data-i="cam"></i></button>
+</div>
+<canvas id="cab" data-label="cabTitle"></canvas>
+<div class="demohint" data-t="tryPick"></div>
+<div class="status" id="dLoad" data-t="loading"></div>
+</div>
+<div class="act">
+<div class="remaining"><span data-t="remaining"></span><strong id="dCount">7 / 7</strong></div>
+<div id="pips" aria-hidden="true"></div>
+<div class="axislist" role="group" aria-label="MP-10">
+<button id="axis2" aria-pressed="true"><span data-t="neck"></span><b></b></button>
+<button id="axis0" aria-pressed="false"><span data-t="leftPanel"></span><b></b></button>
+<button id="axis1" aria-pressed="false"><span data-t="rightPanel"></span><b></b></button>
+</div>
+<div class="do"><button id="dMove" disabled></button><button id="dSubmit" data-t="submit" disabled></button></div>
+<div id="feedback" role="status" aria-live="polite"></div>
+</div>
+</div>
+</div>
+<p class="caption" data-t="practiceNote"></p>
+</section>
+<section class="text wrap" id="evaluation">
+<h2 data-t="evaluation">Evaluation</h2>
+<p data-t="limits"></p>
+<p data-t="scoring"></p>
 </section>
 <section class="text wrap" id="results"><h2 data-t="compare"></h2><p data-t="protocol"></p>
 <div class="sheet"><table><thead><tr><th data-t="agent"></th><th data-t="sr"></th><th data-t="joint"></th><th data-t="err"></th></tr></thead><tbody id="scores"></tbody></table></div>

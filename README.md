@@ -8,6 +8,12 @@ Select a mechanism and **GT** to play a known reference solution. Choose an agen
 
 The viewer loads only the selected mechanism and its display tracks. It renders local rigid transforms between recorded poses. Intermediate animation is illustrative. It omits thinking time, and does not run the collision judge. Original part identifiers are retained where translations would be ambiguous. Reference paths are feasible examples and may have alternatives.
 
+## Interactive tools
+
+[Try the MP-10 exercise](https://transformingbench.github.io/#tools) in English, Chinese or Japanese. Pick the head or either cab window by clicking the model or using the joint list. Select multiple joints to move them simultaneously. Switch between the current pose and target, use X-ray or rotate the model, then submit. The exercise allows seven joint moves and unlimited time. Reset starts a fresh exercise.
+
+The exercise is separate from the recorded runs and leaderboard. It fixes all but three MP-10 V2.4 controls at their target settings. Each active control has two stops. The simulator was used offline to check all 56 directed commands across eight poses (42 accepted, 14 blocked) and calculate eight reference-camera errors per pose. The browser reads these outcomes from `assets/practice.json`. A blocked command spends the selected axis count and preserves the entire previous pose. Submission uses the largest of the eight visual errors with a cutoff of 0.1%. This limited exercise is not an evaluation submission.
+
 For local preview, serve the root over HTTP with `python3 -m http.server --bind 127.0.0.1 8000`. Open http://127.0.0.1:8000 in a recent browser with WebGL 2 and gzip DecompressionStream support.
 
 The [benchmark repository](https://github.com/JingzheShi/TransformingBench) is currently private. The [citation section](https://transformingbench.github.io/#citation) includes a copyable [BibTeX entry](citation.bib). The paper link is pending. This website contains display assets for research visualization. The evaluation harness and private records are separate. Product names and marks belong to their respective owners.

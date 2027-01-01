@@ -1,5 +1,6 @@
-import {words} from './words.js?v=3'
-import {unpack,rig,viewport} from './scene.js'
+import {words} from './words.js?v=4'
+import {unpack,rig,viewport} from './scene.js?v=4'
+import {practice} from './practice.js?v=4'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
 let preferred
@@ -44,6 +45,7 @@ function playIcon(){
  $('play').title=t(playing?'pause':'play')
  $('play').setAttribute('aria-label',$('play').title)
 }
+const localizePractice=practice(t)
 function translate(){
  document.documentElement.lang=langs[L]
  document.title='TransformingBench · '+t('tag')
@@ -52,6 +54,7 @@ function translate(){
  document.querySelectorAll('[data-label]').forEach(el=>{el.title=t(el.dataset.label);el.setAttribute('aria-label',el.title)})
  if(navigator.maxTouchPoints)$('note').lastElementChild.textContent=t('touch')
  playIcon()
+ localizePractice()
  if(!catalog)return
  const p=$('attempt').value||query.get('attempt')
  select('task',Object.entries(catalog.tasks).map(([id,v])=>[id,id+' · '+v.title[L]]),$('task').value||query.get('task')||'MP-10')
