@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TransformingBench · MP-10</title>
+<link rel="stylesheet" href="lab.css">
+<body>
+<header>
+ <div><h1 data-t="title">Try it · MP-10</h1><p data-t="goal">Robot → Truck · 85 joints</p></div>
+ <div class="counter"><span data-t="time">Time left</span><strong id="clock">40:00</strong></div>
+ <div class="counter"><span data-t="budget">Moves left</span><strong id="budget">105 / 105</strong></div>
+ <button id="reset" data-t="reset">Reset</button><button id="full" data-title="full"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+</header>
+<main>
+<section class="studio">
+ <div class="views">
+  <div class="toggle"><button id="current" data-t="current" aria-pressed="true">Current</button><button id="target" data-t="target">Target</button></div>
+  <button id="xray" data-t="xray">X-ray</button><button id="tags" data-t="labels">Labels</button>
+ </div>
+ <div id="stage">
+  <div id="shade"></div><canvas id="canvas" data-title="pick"></canvas>
+  <svg id="wires"></svg><div id="labels"></div><div id="thumbnail" hidden></div><div id="spot" hidden></div>
+  <p id="load">Loading MP-10…</p>
+ </div>
+ <div id="camera"><select id="preset" data-title="cam"></select><button id="out" data-title="out">−</button><button id="in" data-title="in">+</button><button id="focus" data-t="focus">Focus</button><button id="fit" data-t="fit">Fit</button></div>
+ <p id="hint" data-t="pick"></p>
+</section>
+<aside>
+ <div class="toggle tabs"><button id="axes" data-t="axes" aria-pressed="true">Joints</button><button id="parts" data-t="parts">Parts</button><button id="api" data-t="api">Tools</button></div>
+ <div id="panel">
+  <input type="search" id="filter" autocomplete="off">
+  <div id="list"></div>
+  <div id="edit">
+   <div class="mode"><strong id="name"></strong><select id="kind" aria-label="Move"><option>move_to</option><option>move_by</option></select><select id="side" data-title="side" hidden></select></div>
+   <div class="value"><button id="less">−</button><input id="range" type="range" aria-label="Position"><button id="more">+</button><input type="number" id="amount" aria-label="Position" step="1"></div>
+   <div id="queue"></div>
+   <div class="actions"><button id="add" data-t="add"></button><button class="primary" id="apply" data-t="apply"></button></div>
+  </div>
+ </div>
+ <div id="console" hidden>
+  <select id="tool" aria-label="Tool"></select>
+  <textarea id="args" spellcheck="false" aria-label="JSON"></textarea>
+  <button id="run" class="primary" data-t="run"></button>
+  <div id="result" tabindex="0"><img id="png" alt="View" hidden><pre id="json"></pre></div>
+ </div>
+</aside>
+</main>
+<footer><div id="msg" role="status"></div><button id="giveUp" data-t="giveUp"></button><button id="submit" data-t="submit" class="primary"></button></footer>
+<dialog id="confirm"><h2 id="question"></h2><p id="warning"></p><div><button id="cancel" data-t="cancel"></button><button id="accept" class="primary"></button></div></dialog>
+<dialog id="report"><h2 id="verdict"></h2><p id="stats"></p><div id="scores"></div><button id="close" data-t="close"></button></dialog>
+<script type="module" src="lab.js"></script>
+</body></html>

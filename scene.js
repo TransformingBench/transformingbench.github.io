@@ -1,6 +1,6 @@
 import * as T from './assets/three.js'
 
-// The website only reads baked part transforms and display geometry.
+// The trajectory player only reads baked part transforms and display geometry.
 export async function unpack(file,signal) {
   const res=await fetch(file,{signal})
   if(!res.ok) throw Error(file+' '+res.status)
@@ -14,13 +14,7 @@ attribute vec2 finish;
 uniform sampler2D bones;
 varying vec3 n, pigment;
 varying vec2 mr;
-#ifdef PRACTICE
-varying vec3 region;
-#endif
 void main(){
- #ifdef PRACTICE
- region=vec3(1.)-step(vec3(.5),abs(paint.a*255.-vec3(1.,2.,3.)));
- #endif
  int j=int(node);
  mat4 m=mat4(texelFetch(bones,ivec2(0,j),0),texelFetch(bones,ivec2(1,j),0),texelFetch(bones,ivec2(2,j),0),texelFetch(bones,ivec2(3,j),0));
  mat3 basis=mat3(m);
@@ -33,17 +27,7 @@ void main(){
 const frag=`
 varying vec3 n,pigment;
 varying vec2 mr;
-#ifdef PRACTICE
-varying vec3 region;
-uniform vec3 selection;
-uniform bool pickPass, xray;
-#endif
 void main(){
- #ifdef PRACTICE
- bool fixedPart=dot(region,region)<.5;
- if(xray && fixedPart && (pickPass || mod(floor(gl_FragCoord.x)+floor(gl_FragCoord.y)*2.,5.)>.5))discard;
- if(pickPass){gl_FragColor=vec4(region,1.);return;}
- #endif
  vec3 N=normalize(n),C=pigment;
  vec3 R=reflect(vec3(0.,0.,-1.),N);
  float key=max(0.,dot(N,normalize(vec3(-.76,.93,.66))));
@@ -61,17 +45,13 @@ void main(){
  vec3 plating=C*(vec3(.93,.96,1.)*studio+.13*D+1.32*lobe+.41*strip);
  vec3 shaded=mix(C*D*(1.-.58*mr.x)+S,plating,smoothstep(.5,.86,mr.x));
  gl_FragColor=vec4(shaded+(.041+.228*rim)*pow(1.-abs(N.z),4.),1.);
- #ifdef PRACTICE
- if(dot(region,selection)>.5)gl_FragColor.rgb=gl_FragColor.rgb*.32+vec3(.015,.35,.95)*(.7+.3*key);
- else if(xray && fixedPart)gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.58,.68,.8),.62);
- #endif
  #include <colorspace_fragment>
 }`
 const v=(...a)=>new T.Vector3(...a)
 function set(node,a){
  node.position.fromArray(a,1);node.quaternion.fromArray(a,4);node.scale.fromArray(a,8)
 }
-export function rig(buffer,controls=null){
+export function rig(buffer){
  const size=new DataView(buffer).getUint32(0,true)
  const {parts,nv,ni,labels,contact}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)))
  const geom=new T.BufferGeometry(),p=new Float32Array(nv*3),n=new Int8Array(nv*3)
@@ -81,12 +61,10 @@ export function rig(buffer,controls=null){
  let offset=size+4,V=0,I=0
  const boxes=[]
  // A mesh inherits the selectable control on its nearest moving ancestor.
- const owners=[]
  parts.forEach((a,i)=>{
    const node=nodes[i]
    if(a[0]!==-1)nodes[a[0]].add(node)
    set(node,a)
-   if(controls)owners[i]=controls.indexOf(i)+1||owners[a[0]]||0
    if(!a[11])return
    const [count,len,lo,span,metal,rough]=a.slice(11)
    const bytes=new Uint8Array(buffer,offset,count*12+len*(count>=65536?3:2))
@@ -100,7 +78,6 @@ export function rig(buffer,controls=null){
      }
      finish[pt*2]=metal*255;finish[pt*2+1]=rough*255
      joint[pt]=i
-     if(controls)colors[4*pt+3]=owners[i]
    }
    const l=count*12
    for(let j=0;j<len;j++)idx[I++]=V+bytes[l+j]+256*bytes[l+j+len]+(count>=65536?65536*bytes[l+j+2*len]:0)
@@ -112,10 +89,6 @@ export function rig(buffer,controls=null){
    geom.setAttribute(name,new T.BufferAttribute(src,k,normalized))
  geom.setIndex(new T.BufferAttribute(idx,1))
  const mat=new T.ShaderMaterial({uniforms:{bones:{value:bones}},vertexShader:vert,fragmentShader:frag})
- if(controls){
-   mat.defines.PRACTICE=1
-   Object.assign(mat.uniforms,{selection:{value:v()},pickPass:{value:false},xray:{value:false}})
- }
  const mesh=new T.Mesh(geom,mat),scene=new T.Scene()
  mesh.frustumCulled=false;scene.add(mesh)
  const box=new T.Box3(),temp=new T.Box3(),quat=new T.Quaternion()
@@ -179,20 +152,6 @@ export function viewport(canvas){
   cam.near=s*.01;cam.far=s*5;cam.updateProjectionMatrix()
   renderer.render(model.scene,cam)
   return Math.min(.9,extent.y/scale)
- }
- // A second pass identifies the visible control using the same camera and depth.
- paint.pick=(model,x,y)=>{
-  const gl=renderer.getContext(),rgb=new Uint8Array(4)
-  model.uniforms.pickPass.value=true
-  try{
-   renderer.render(model.scene,cam)
-   gl.readPixels(Math.min(canvas.width-1,Math.max(0,Math.floor(x*canvas.width))),
-      Math.min(canvas.height-1,Math.max(0,Math.floor((1-y)*canvas.height))),1,1,gl.RGBA,gl.UNSIGNED_BYTE,rgb)
-  }finally{
-   model.uniforms.pickPass.value=false
-   renderer.render(model.scene,cam)
-  }
-  return rgb.findIndex((x,i)=>i<3&&x>=128)
  }
  return paint
 }

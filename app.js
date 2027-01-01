@@ -1,6 +1,5 @@
-import {words} from './words.js?v=7'
-import {unpack,rig,viewport} from './scene.js?v=4'
-import {practice} from './practice.js?v=4'
+import {words} from './words.js?v=8'
+import {unpack,rig,viewport} from './scene.js?v=8'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
 let preferred
@@ -44,7 +43,8 @@ function playIcon(){
  $('play').title=t(playing?'pause':'play')
  $('play').setAttribute('aria-label',$('play').title)
 }
-const localizePractice=practice(t)
+const localizePractice=()=>$('practice').contentWindow?.postMessage({lang:langs[L]},location.origin)
+$('practice').addEventListener('load',localizePractice)
 function buildGallery(){
  for(const id of Object.keys(catalog.tasks)){
   const button=document.createElement('button')

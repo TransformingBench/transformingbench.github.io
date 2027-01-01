@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=7">
-<script type="module" src="app.js?v=7"></script>
+<link rel="stylesheet" href="style.css?v=8">
+<script type="module" src="app.js?v=8"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -102,36 +102,10 @@
 </div>
 <figcaption class="caption" data-t="fig"></figcaption></figure>
 </section>
-<section class="text wrap" id="tools">
+<section class="wrap" id="tools">
 <h2 data-t="tools">Tools</h2>
 <div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p><code>observe · list_parts · view · pick</code></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p><code>move_to · move_by · move_part</code></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p><code>submit · give_up</code></article></div>
-<div id="practice">
-<div class="challenge"><div><h3 data-t="cabTitle"></h3><p data-t="cabGoal"></p></div><button id="restart"><i data-i="reset"></i><span data-t="retry"></span></button></div>
-<div class="lab">
-<div class="sandbox">
-<div class="viewmodes">
-<button id="dView" data-t="viewCurrent" aria-pressed="true"></button>
-<button id="dTarget" data-t="target" aria-pressed="false"></button>
-<button id="dXray" data-t="xray" aria-pressed="false">X-ray</button>
-<button id="dReset" data-label="reset"><i data-i="cam"></i></button>
-</div>
-<canvas id="cab" data-label="cabTitle"></canvas>
-<div class="demohint" data-t="tryPick"></div>
-<div class="status" id="dLoad" data-t="loading"></div>
-</div>
-<div class="act">
-<div class="remaining"><span data-t="remaining"></span><strong id="dCount">7 / 7</strong></div>
-<div id="pips" aria-hidden="true"></div>
-<div class="axislist" role="group" aria-label="MP-10">
-<button id="axis2" aria-pressed="true"><span data-t="neck"></span><b></b></button>
-<button id="axis0" aria-pressed="false"><span data-t="leftPanel"></span><b></b></button>
-<button id="axis1" aria-pressed="false"><span data-t="rightPanel"></span><b></b></button>
-</div>
-<div class="do"><button id="dMove" disabled></button><button id="dSubmit" data-t="submit" disabled></button></div>
-<div id="feedback" role="status" aria-live="polite"></div>
-</div>
-</div>
-</div>
+<iframe id="practice" src="mp10/" loading="lazy" title="MP-10 · Hard T1" allowfullscreen></iframe>
 <p class="caption" data-t="practiceNote"></p>
 </section>
 <section class="text wrap" id="evaluation">
