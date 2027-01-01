@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=13'
+import {words} from './words.js?v=15'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -407,7 +407,7 @@ async function init(){
  }
  document.addEventListener('keydown',e=>{
   if(e.key==='Escape')$('player').classList.remove('expanded')
-  if(e.target.matches('button,input,select,a'))return
+  if(zoomFigure.open||e.target.matches('button,input,select,a'))return
   if(e.code==='Space'&&$('replay').getBoundingClientRect().bottom>0){e.preventDefault();toggle()}
   if(e.key==='ArrowLeft')$('prev').click()
   if(e.key==='ArrowRight')$('next').click()
@@ -416,3 +416,34 @@ async function init(){
  await load()
 }
 init().catch(error)
+
+const plots=document.querySelectorAll('#plotChoice button')
+for(const choice of plots)choice.onclick=()=>{
+ for(const button of plots){
+  const selected=button===choice
+  button.setAttribute('aria-pressed',String(selected))
+  $(button.getAttribute('aria-controls')).hidden=!selected
+ }
+}
+const zoomFigure=$('zoomFigure')
+for(const link of document.querySelectorAll('.paper-figure a'))link.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ const img=$('zoomImage')
+ img.src=link.href
+ img.alt=link.firstElementChild.alt
+ img.classList.remove('native')
+ $('original').href=link.href
+ $('zoomCaption').textContent=$(link.getAttribute('aria-describedby')).lastElementChild.textContent
+ zoomFigure.showModal()
+ $('zoomScroll').scrollTo(0,0)
+}
+$('zoomImage').onclick=e=>{
+ const img=e.currentTarget,box=img.getBoundingClientRect()
+ const x=(e.clientX-box.left)/box.width,y=(e.clientY-box.top)/box.height
+ const pane=$('zoomScroll')
+ if(img.classList.toggle('native'))pane.scrollTo(x*img.width-pane.clientWidth/2,y*img.height-pane.clientHeight/2)
+ else pane.scrollTo(0,0)
+}
+$('closeFig').onclick=()=>zoomFigure.close()
+zoomFigure.onclick=e=>{if(e.target===zoomFigure)zoomFigure.close()}

@@ -16,13 +16,13 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=13">
-<script type="module" src="app.js?v=14"></script>
+<link rel="stylesheet" href="style.css?v=15">
+<script type="module" src="app.js?v=15"></script>
 </head>
 <body>
 <header><div class="wrap nav">
 
-<nav><a href="#replay" data-t="explore"></a><a href="#results" data-t="board"></a><a href="#benchmark" data-t="bench"></a><a href="#tools" data-t="tools">Tools</a><a href="#evaluation" data-t="evaluation">Evaluation</a><a href="#citation" data-t="cite"></a></nav>
+<nav><a href="#replay" data-t="explore"></a><a href="#results" data-t="board"></a><a href="#benchmark" data-t="bench"></a><a href="#pipeline" data-t="pipelineNav"></a><a href="#tools" data-t="tools">Tools</a><a href="#evaluation" data-t="evaluation">Evaluation</a><a href="#citation" data-t="cite"></a></nav>
 <div class="langs" role="group" aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
 </div></header>
 <main id="top">
@@ -114,9 +114,38 @@
 </div>
 <figcaption class="caption" data-t="fig"></figcaption></figure>
 </section>
+<section class="wrap research" id="pipeline">
+<h2 data-t="pipeline"></h2>
+<p data-t="pipeLead"></p>
+<div class="pair"><figure class="paper-figure" id="fig-adapt">
+ <a href="assets/paper/adapt.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-adapt">
+  <img src="assets/paper/adapt.png" alt="Figure 2a" loading="lazy" width="972" height="1380">
+ </a>
+ <figcaption id="desc-adapt"><strong>Fig. 2a</strong><span data-t="adaptFig"></span></figcaption>
+</figure><figure class="paper-figure" id="fig-design">
+ <a href="assets/paper/design.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-design">
+  <img src="assets/paper/design.png" alt="Figure 2b" loading="lazy" width="972" height="1380">
+ </a>
+ <figcaption id="desc-design"><strong>Fig. 2b</strong><span data-t="designFig"></span></figcaption>
+</figure></div>
+<h3 data-t="harder"></h3>
+<p data-t="harderLead"></p>
+<figure class="paper-figure" id="fig-hardening">
+ <a href="assets/paper/hardening.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-hardening">
+  <img src="assets/paper/hardening.png" alt="Figure 2c–d" loading="lazy" width="2020" height="592">
+ </a>
+ <figcaption id="desc-hardening"><strong>Fig. 2c–d</strong><span data-t="loopFig"></span></figcaption>
+</figure>
+</section>
 <section class="wrap" id="tools">
 <h2 data-t="tools">Tools</h2>
 <div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p><code>observe · list_parts · view · pick</code></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p><code>move_to · move_by · move_part</code></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p><code>submit · give_up</code></article></div>
+<figure class="paper-figure" id="fig-tools">
+ <a href="assets/paper/tools.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-tools">
+  <img src="assets/paper/tools.png" alt="Figure 3" loading="lazy" width="2100" height="393">
+ </a>
+ <figcaption id="desc-tools"><strong>Fig. 3</strong><span data-t="toolsFig"></span></figcaption>
+</figure>
 <div id="try-it">
  <div class="work-head">
   <h3 data-t="tryTitle">Try it · MP-10</h3>
@@ -135,6 +164,40 @@
 <h2 data-t="evaluation">Evaluation</h2>
 <p data-t="limits"></p>
 <p data-t="scoring"></p>
+<figure class="paper-figure" id="fig-visual-errors">
+ <a href="assets/paper/visual-errors.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-visual-errors">
+  <img src="assets/paper/visual-errors.png" alt="Figure 4" loading="lazy" width="2150" height="1000">
+ </a>
+ <figcaption id="desc-visual-errors"><strong>Fig. 4</strong><span data-t="verdictFig"></span></figcaption>
+</figure>
+<div class="examples">
+ <div><b data-t="passExample"></b><p data-t="passExplain"></p></div>
+ <div><b data-t="failExample"></b><p data-t="failExplain"></p></div>
+</div>
+</section>
+<section class="wrap research" id="analysis">
+<h2 data-t="insights"></h2>
+<div id="plotChoice" role="group" data-label="insights">
+ <button aria-controls="fig-joint-comparison" data-t="speedPlot" aria-pressed="true"></button>
+ <button aria-controls="fig-resources" data-t="costPlot" aria-pressed="false"></button>
+ <button aria-controls="fig-skills50" data-t="skillPlot" aria-pressed="false"></button>
+</div>
+<figure class="paper-figure" id="fig-joint-comparison">
+ <a href="assets/paper/joint-comparison.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-joint-comparison">
+  <img src="assets/paper/joint-comparison.png" alt="Figure 5a–b" loading="lazy" width="2200" height="610">
+ </a>
+ <figcaption id="desc-joint-comparison"><strong>Fig. 5a–b</strong><span data-t="speedFig"></span></figcaption>
+</figure><figure class="paper-figure" id="fig-resources" hidden>
+ <a href="assets/paper/resources.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-resources">
+  <img src="assets/paper/resources.png" alt="Figure 6" loading="lazy" width="2020" height="641">
+ </a>
+ <figcaption id="desc-resources"><strong>Fig. 6</strong><span data-t="costFig"></span></figcaption>
+</figure><figure class="paper-figure" id="fig-skills50" hidden>
+ <a href="assets/paper/skills50.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-skills50">
+  <img src="assets/paper/skills50.png" alt="Figure 7" loading="lazy" width="2350" height="1646">
+ </a>
+ <figcaption id="desc-skills50"><strong>Fig. 7</strong><span data-t="skillFig"></span></figcaption>
+</figure>
 </section>
 <section class="wrap text" id="citation" aria-labelledby="citation-title">
 <h2 id="citation-title" data-t="cite">Citation</h2>
@@ -154,5 +217,10 @@
 <div class="schools"><span data-t="princeton"></span><span data-t="tsinghua"></span></div>
 </section>
 </main>
+<dialog id="zoomFigure">
+ <div class="zoomBar"><a id="original" target="_blank" rel="noopener" data-t="originalFig"></a><button id="closeFig" data-label="closeFig">×</button></div>
+ <div id="zoomScroll"><img id="zoomImage" alt=""></div>
+ <p id="zoomCaption"></p>
+</dialog>
 <footer><div class="wrap"><img src="assets/mark.svg" width="23" height="23" alt=""><span data-t="footer"></span><a href="https://github.com/JingzheShi/TransformingBench">GitHub ↗</a></div></footer>
 </body></html>
