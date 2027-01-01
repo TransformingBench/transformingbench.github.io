@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=15'
+import {words} from './words.js?v=16'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -130,7 +130,7 @@ function local(arr,original){
  if(!arr||!arr[L]||L===2&&arr[1]===arr[2]||/^[左右]?(躯干|胴体)$/.test(arr[L]))return arr?.[0]||original
  return arr[L].replace(/<[^>]*>/g,'')
 }
-let tools,jointError,steps=[],includeTools=true,withCalls=false,customAt=-1
+let tools,jointError,steps=[],includeTools=query.has('call'),withCalls=false,heldCall=null,customAt=-1
 const currentStep=()=>steps[Math.ceil(n)-1]
 const label=id=>local(model.labels[id],id)
 const jumpTypes={toXray:e=>e.name==='view'&&e.xray,toPick:e=>e.pick,toMove:e=>e.motion}
@@ -139,9 +139,8 @@ function setup(){
  const available=key!=='gt'&&!run.incomplete
  withCalls=available&&includeTools
  steps=timeline(tools,key,log,withCalls)
- $('modes').hidden=!available
- $('calls').setAttribute('aria-pressed',String(withCalls))
- $('moves').setAttribute('aria-pressed',String(!withCalls))
+ $('allTools').disabled=!available
+ $('allTools').setAttribute('aria-checked',String(withCalls))
  for(const [key,match] of Object.entries(jumpTypes))$(key).hidden=!steps.some(match)
  $('seek').max=steps.length
  $('ticks').replaceChildren()
@@ -152,11 +151,18 @@ function setup(){
   $('ticks').append(el)
  })
 }
-function switchMode(calls){
- if(!log||calls===withCalls)return
+function switchMode(){
+ if(!log)return
  const prev=currentStep(),atEnd=n===steps.length
- includeTools=calls;setup()
- seek(!prev?0:atEnd?steps.length:withCalls?prev.call:prev.frame);url()
+ // Multiple observations may share a pose. Keep the exact call on a round trip.
+ const fraction=prev?.move?Math.ceil(n)-n:0
+ if(withCalls)heldCall={frame:prev?.frame||0,at:n}
+ includeTools=!withCalls
+ setup()
+ if(withCalls&&heldCall?.frame===n)n=heldCall.at
+ else n=(!prev?0:atEnd?steps.length:withCalls?prev.call:prev.frame)-fraction
+ customAt=-1
+ render();readout();url()
 }
 function describe(a){
  const partial=tools.data[armKey()].incomplete
@@ -193,7 +199,7 @@ function readout(){
  $('spent').textContent=t('spent')+' '+(log[frame-1]?.s||0)+' / '+task().b
  $('joints').textContent=a?[withCalls?t('step')+' '+frame+' / '+log.length:'',a.ids.join(' + ')].filter(Boolean).join(' · '):taskId+' · '+task().v
  $('joints').title=$('joints').textContent
- describe(a)
+ describe(withCalls?a:null)
  $('collision').hidden=!blocked
  $('collision').title=blocked?a.motion.c.join(' ↔ '):''
  $('note').hidden=blocked
@@ -226,7 +232,7 @@ function render(){
  const errorText='JointErr '+jointError(a,f).toFixed(2)+'%'
  if($('jointErr').textContent!==errorText)$('jointErr').textContent=errorText
  const pos=goal?frames.gt.length:(a?.frame||0)-(a?.move?1-f:0)
- const cue=mid?{...a,shot:customAt===k?null:a.shot}:null
+ const cue=mid&&withCalls?{...a,shot:customAt===k?null:a.shot}:null
  if(cue?.move)cue.pivots=interpolate(a,f)
  board.classList.toggle('recorded',!!cue?.shot)
  const cameraOption=cue?.shot?'agent':String(Math.max(0,angle))
@@ -271,7 +277,7 @@ function camera(i){
 }
 function error(e){console.error(e);$('message').hidden=false;$('message').textContent=t('error')}
 async function load(){
- stop();n=0;log=null;url()
+ stop();n=0;log=null;heldCall=null;$('allTools').disabled=true;url()
  const id=taskId
  markSelection()
  loader?.abort();const ctrl=loader=new AbortController()
@@ -385,8 +391,7 @@ async function init(){
   if(log&&cacheId===btn.dataset.task&&armKey()==='gt')seek(+btn.dataset.step)
  })
  $('attempt').onchange=load
- $('calls').onclick=()=>switchMode(true)
- $('moves').onclick=()=>switchMode(false)
+ $('allTools').onclick=switchMode
  for(const [id,match] of Object.entries(jumpTypes))$(id).onclick=()=>{
   if(!log)return
   let next=steps.findIndex((a,i)=>i>=Math.ceil(n)&&match(a))

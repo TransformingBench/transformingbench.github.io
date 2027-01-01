@@ -171,7 +171,7 @@ footer a{margin-left:auto;white-space:nowrap}
 @media(max-width:480px){#gallery{gap:4px;margin-top:10px}#gallery button{padding:4px 2px;font-size:10px;gap:3px}#gallery button span{gap:1px}}
 
 /* Follow the selected trial without changing the recorded movement budget. */
-.actionline,#actionText,#modes,#jumps{display:flex;align-items:center}
+.actionline,#actionText,#jumps{display:flex;align-items:center}
 .actionline{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 20px 0}
 #actionText{gap:10px;font-size:12px;min-width:0;flex-wrap:wrap;row-gap:4px;color:#33475f}
 #toolName{background:#edf3fc;color:#225697;font:600 12px/1.5 ui-monospace,monospace;padding:3px 8px;border-radius:6px}
@@ -179,9 +179,11 @@ footer a{margin-left:auto;white-space:nowrap}
 #toolName[data-kind=block]{color:#b73312;background:#ffebe5}
 #toolName[data-kind=look]{color:#006a63;background:#daf5f0}
 #detail{overflow-wrap:anywhere;font-weight:520}
-#modes{flex-shrink:0;background:#edf2f8;border-radius:8px;padding:3px}
-#modes button,#jumps button{height:26px;border-radius:6px;font-weight:550;font-size:11px;padding:2px 9px;color:#425169}
-#modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #223e6021;color:#1365ae}
+#allTools{flex:none;max-width:100%;gap:9px;padding:4px 6px;height:32px;font-size:12px;font-weight:550;color:#415369}
+#allTools:after{content:"";flex:none;width:34px;height:20px;border-radius:12px;background:radial-gradient(circle at 10px 50%,white 6.5px,transparent 7.5px),#8999ab}
+#allTools[aria-checked=true]{color:var(--blue)}
+#allTools[aria-checked=true]:after{background:radial-gradient(circle at 24px 50%,white 6.5px,transparent 7.5px),var(--blue)}
+#jumps button{height:26px;border-radius:6px;font-weight:550;font-size:11px;padding:2px 9px;color:#425169}
 #jumps{position:absolute;z-index:2;right:14px;top:10px;gap:4px}
 #jumps button{background:#ffffffed;border:1px solid #d9e5f2}
 #jumps button:hover{color:var(--blue);border-color:#8ab7ea}
@@ -194,7 +196,8 @@ footer a{margin-left:auto;white-space:nowrap}
 #board.recorded .object:after{display:none}
 @media(max-width:740px){
  .actionline{padding:8px 10px 0;flex-wrap:wrap}#actionText{gap:5px;font-size:11px}#toolName{font-size:11px}
- #modes button,#jumps button{font-size:10px;padding:1px 5px;height:24px}#jumps{top:4px;right:6px;gap:2px}
+ #allTools{font-size:11px;margin-left:auto;padding:0}
+ #jumps button{font-size:10px;padding:1px 5px;height:24px}#jumps{top:4px;right:6px;gap:2px}
  #markers i{height:15px;width:15px;border-width:2px}
 }
 #jumps.center{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}

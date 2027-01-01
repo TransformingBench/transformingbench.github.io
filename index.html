@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=15">
-<script type="module" src="app.js?v=15"></script>
+<link rel="stylesheet" href="style.css?v=16">
+<script type="module" src="app.js?v=16"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -70,9 +70,7 @@
 </div>
 <div class="actionline">
 <div id="actionText"><code id="toolName"></code><span id="detail"></span></div>
-<div id="modes" hidden>
-<button id="calls" data-t="calls"></button><button id="moves" data-t="moves"></button>
-</div>
+<button id="allTools" type="button" role="switch" aria-checked="false" disabled><span data-t="allTools"></span></button>
 </div>
 <div class="info">
 <div><strong id="step"></strong><span id="joints"></span></div>
