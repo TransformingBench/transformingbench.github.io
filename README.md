@@ -1,0 +1,13 @@
+# TransformingBench
+
+Interactive research homepage at [transformingbench.github.io](https://transformingbench.github.io/). Choose [English](https://transformingbench.github.io/?lang=en), [中文](https://transformingbench.github.io/?lang=zh) or [日本語](https://transformingbench.github.io/?lang=ja).
+
+Select a mechanism and **GT** to play a known reference solution. Choose an agent for recorded moves. Orange marks indicate blocked commands. The blocked counter advances to the next collision. Use the arrow keys to step, space to toggle playback, and drag the model to orbit. The right panel shows the target. To share a run, copy its URL after choosing the model and attempt.
+
+The viewer loads only the selected mechanism and its display tracks. It renders local rigid transforms between recorded poses. Intermediate animation is illustrative. It omits thinking time, and does not run the collision judge. Original part identifiers are retained where translations would be ambiguous. Reference paths are feasible examples and may have alternatives.
+
+For local preview, serve the root over HTTP with `python3 -m http.server --bind 127.0.0.1 8000`. Open http://127.0.0.1:8000 in a recent browser with WebGL 2 and gzip DecompressionStream support.
+
+The [benchmark repository](https://github.com/JingzheShi/TransformingBench) is currently private. Paper link forthcoming. This website contains display assets for research visualization. The evaluation harness and private records are separate. Product names and marks belong to their respective owners.
+
+Three.js is distributed under its [MIT license](assets/three-LICENSE.txt). Inter and Space Grotesk are distributed under the SIL Open Font License ([Inter](assets/inter-LICENSE.txt), [Space Grotesk](assets/space-grotesk-LICENSE.txt)).
