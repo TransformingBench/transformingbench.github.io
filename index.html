@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=8">
-<script type="module" src="app.js?v=8"></script>
+<link rel="stylesheet" href="style.css?v=9">
+<script type="module" src="app.js?v=9"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -58,13 +58,21 @@
 <div class="board" id="board">
 <div class="object"><div class="label"><span class="dot"></span><span id="current"></span></div>
 <canvas id="live" data-label="live"></canvas>
+<div id="markers" aria-hidden="true"></div>
 </div>
 <div class="arrow"><i data-i="arrow"></i></div>
 <div class="object end"><div class="label"><i data-i="flag"></i><span data-t="target"></span></div>
 <canvas id="target" data-label="target"></canvas></div>
 <div class="status" id="message" role="status">Loading 3D…</div>
+<div id="jumps" hidden><button id="toXray" data-label="toXray">X-ray ↦</button><button id="toPick" data-label="toPick">Pick ↦</button><button id="toMove" data-label="toMove">Move ↦</button></div>
 <div class="note" id="note"><i data-i="drag"></i><span data-t="drag"></span></div>
 <div id="collision" hidden></div>
+</div>
+<div class="actionline">
+<div id="actionText"><code id="toolName"></code><span id="detail"></span></div>
+<div id="modes" hidden>
+<button id="calls" data-t="calls"></button><button id="moves" data-t="moves"></button>
+</div>
 </div>
 <div class="info">
 <div><strong id="step"></strong><span id="joints"></span></div>

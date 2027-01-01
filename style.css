@@ -156,3 +156,38 @@ footer a{margin-left:auto;white-space:nowrap}
 #gallery button[aria-pressed=true]{color:#115ba6;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#edf6ff}
 @media(max-width:850px){#gallery{grid-template-columns:repeat(5,minmax(0,1fr));max-width:520px}}
 @media(max-width:480px){#gallery{gap:4px;margin-top:10px}#gallery button{padding:4px 2px;font-size:10px;gap:3px}#gallery button span{gap:1px}}
+
+/* Follow the selected trial without changing the recorded movement budget. */
+.actionline,#actionText,#modes,#jumps{display:flex;align-items:center}
+.actionline{justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding:9px 20px 0}
+#actionText{gap:10px;font-size:12px;min-width:0;flex-wrap:wrap;row-gap:4px;color:#33475f}
+#toolName{background:#edf3fc;color:#225697;font:600 12px/1.5 ui-monospace,monospace;padding:3px 8px;border-radius:6px}
+#toolName[data-kind=motion]{color:#915000;background:#fff3d8}
+#toolName[data-kind=block]{color:#b73312;background:#ffebe5}
+#toolName[data-kind=look]{color:#006a63;background:#daf5f0}
+#detail{overflow-wrap:anywhere;font-weight:520}
+#modes{flex-shrink:0;background:#edf2f8;border-radius:8px;padding:3px}
+#modes button,#jumps button{height:26px;border-radius:6px;font-weight:550;font-size:11px;padding:2px 9px;color:#425169}
+#modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #223e6021;color:#1365ae}
+#jumps{position:absolute;z-index:2;right:14px;top:10px;gap:4px}
+#jumps button{background:#ffffffed;border:1px solid #d9e5f2}
+#jumps button:hover{color:var(--blue);border-color:#8ab7ea}
+.actionline+.info{border-top:0;padding-top:7px}
+#markers{position:absolute;inset:9% 2% 6%;pointer-events:none;overflow:hidden}
+#markers i{position:absolute;transform:translate(-50%,-50%);height:19px;width:19px;border-radius:50%;border:3px solid var(--mark);box-shadow:0 0 0 2px white,inset 0 0 0 1px white,0 1px 7px #0007}
+#markers i:before{content:'';width:5px;height:5px;background:var(--mark);border-radius:50%;box-shadow:0 0 0 1px white}
+#markers.aim i{height:25px;width:25px}
+#markers.aim i:after{content:'';position:absolute;inset:-9px;background:linear-gradient(var(--mark),var(--mark)) center/2px 100% no-repeat,linear-gradient(var(--mark),var(--mark)) center/100% 2px no-repeat;filter:drop-shadow(0 0 1px white)}
+#board.recorded .object:after{display:none}
+@media(max-width:740px){
+ .actionline{padding:8px 10px 0;flex-wrap:wrap}#actionText{gap:5px;font-size:11px}#toolName{font-size:11px}
+ #modes button,#jumps button{font-size:10px;padding:1px 5px;height:24px}#jumps{top:4px;right:6px;gap:2px}
+ #markers i{height:15px;width:15px;border-width:2px}
+}
+#jumps.center{left:50%;right:auto;transform:translateX(-50%);white-space:nowrap}
+@media(max-width:690px){#jumps.center{top:auto;bottom:27px}}
+@media(max-width:690px){
+ #jumps.center{top:4px;bottom:auto}
+ #board:has(#jumps.center:not([hidden])) .label{top:33px}
+ #board:has(#jumps.center:not([hidden])) .object canvas{top:16%;height:77%}
+}

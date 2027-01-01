@@ -11,11 +11,13 @@ const vert=`
 attribute float node;
 attribute vec4 paint;
 attribute vec2 finish;
-uniform sampler2D bones;
+uniform sampler2D bones,marks;
+varying vec2 emphasis;
 varying vec3 n, pigment;
 varying vec2 mr;
 void main(){
  int j=int(node);
+ emphasis=texelFetch(marks,ivec2(0,j),0).rg;
  mat4 m=mat4(texelFetch(bones,ivec2(0,j),0),texelFetch(bones,ivec2(1,j),0),texelFetch(bones,ivec2(2,j),0),texelFetch(bones,ivec2(3,j),0));
  mat3 basis=mat3(m);
  vec3 norm=normal/vec3(dot(basis[0],basis[0]),dot(basis[1],basis[1]),dot(basis[2],basis[2]));
@@ -25,9 +27,14 @@ void main(){
  gl_Position=projectionMatrix*modelViewMatrix*m*vec4(position,1.);
 }`
 const frag=`
+varying vec2 emphasis;
+uniform vec3 accent;
+uniform bool under,glass;
 varying vec3 n,pigment;
 varying vec2 mr;
 void main(){
+ if(under&&emphasis.x<.7)discard;
+ if(glass!=(emphasis.y>0.))discard;
  vec3 N=normalize(n),C=pigment;
  vec3 R=reflect(vec3(0.,0.,-1.),N);
  float key=max(0.,dot(N,normalize(vec3(-.76,.93,.66))));
@@ -44,14 +51,16 @@ void main(){
  studio+=.53*(1.-smoothstep(.03,.12,abs(h+.29)))+.82*(1.-smoothstep(.048,.079,abs(R.x-.723)));
  vec3 plating=C*(vec3(.93,.96,1.)*studio+.13*D+1.32*lobe+.41*strip);
  vec3 shaded=mix(C*D*(1.-.58*mr.x)+S,plating,smoothstep(.5,.86,mr.x));
- gl_FragColor=vec4(shaded+(.041+.228*rim)*pow(1.-abs(N.z),4.),1.);
+
+ if(emphasis.x>0.)shaded=mix(shaded,accent*(.6+.46*key+.15*fill),emphasis.x);
+ gl_FragColor=vec4(shaded+(.041+.228*rim)*pow(1.-abs(N.z),4.),glass?emphasis.y:(under?.18:1.));
  #include <colorspace_fragment>
 }`
 const v=(...a)=>new T.Vector3(...a)
 function set(node,a){
  node.position.fromArray(a,1);node.quaternion.fromArray(a,4);node.scale.fromArray(a,8)
 }
-export function rig(buffer){
+export function rig(buffer,tools){
  const size=new DataView(buffer).getUint32(0,true)
  const {parts,nv,ni,labels,contact}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)))
  const geom=new T.BufferGeometry(),p=new Float32Array(nv*3),n=new Int8Array(nv*3)
@@ -88,13 +97,46 @@ export function rig(buffer){
  for(const [name,src,k,normalized] of [['position',p,3,false],['normal',n,3,true],['paint',colors,4,true],['node',joint,1,false],['finish',finish,2,true]])
    geom.setAttribute(name,new T.BufferAttribute(src,k,normalized))
  geom.setIndex(new T.BufferAttribute(idx,1))
- const mat=new T.ShaderMaterial({uniforms:{bones:{value:bones}},vertexShader:vert,fragmentShader:frag})
+ const flags=new Float32Array(nodes.length*4)
+ const marks=new T.DataTexture(flags,1,nodes.length,T.RGBAFormat,T.FloatType)
+ marks.needsUpdate=true
+ const accent=new T.Color()
+ const material=(under,glass=false)=>new T.ShaderMaterial({
+  uniforms:{bones:{value:bones},marks:{value:marks},accent:{value:accent},under:{value:under},glass:{value:glass}},
+  vertexShader:vert,fragmentShader:frag,transparent:under||glass,depthWrite:!under&&!glass,depthFunc:under?6:3 // Three.js GreaterDepth : LessEqualDepth
+ })
+ const mat=material(false),ghost=material(true)
+ const veil=new T.Mesh(geom,ghost),shell=new T.Mesh(geom,material(false,true))
+ shell.frustumCulled=false;shell.visible=false
+ veil.frustumCulled=false;veil.visible=false
+ const direct=new Set(tools.owner.map(x=>x[1]))
+ let lastMark=''
+ function highlight(cue){
+  const key=cue?.key||''
+  if(key===lastMark)return
+  lastMark=key
+  flags.fill(0)
+  shell.visible=!!cue?.xray
+  veil.visible=!!cue?.ids.length&&!shell.visible
+  if(cue){
+   accent.set(cue.color)
+   for(const row of tools.owner){
+    const j=row[1],k=4*row[0],hit=cue.ids.includes(j)
+    if(hit)flags[k]=.86
+    else if(cue.move&&row.some((id,i)=>i&&cue.ids.includes(id)))flags[k]=.28
+    if(cue.ids.some(id=>!direct.has(id)&&row.includes(id)))flags[k]=.8
+    if(cue.xray&&!(cue.focus?cue.focus===j:tools.keep.includes(j)))flags[k+1]=cue.focus&&row.includes(cue.focus)?.31:.13
+   }
+  }
+  marks.needsUpdate=true
+ }
  const mesh=new T.Mesh(geom,mat),scene=new T.Scene()
- mesh.frustumCulled=false;scene.add(mesh)
+ mesh.frustumCulled=false;scene.add(mesh,veil,shell)
  const box=new T.Box3(),temp=new T.Box3(),quat=new T.Quaternion()
  let frames=[],at=-1
  const paths=new WeakMap()
  function track(arr){
+   if(frames===paths.get(arr))return
    at=-1
    if(paths.has(arr)){frames=paths.get(arr);return}
    const base=parts.slice()
@@ -129,7 +171,7 @@ export function rig(buffer){
    bones.needsUpdate=true
    return box
  }
- return {labels,contact,scene,track,pose,uniforms:mat.uniforms,dispose(){geom.dispose();mat.dispose();bones.dispose();frames=[]}}
+ return {labels:tools.labels,contact,scene,track,pose,highlight,dispose(){geom.dispose();mat.dispose();ghost.dispose();shell.material.dispose();marks.dispose();bones.dispose();frames=[]}}
 }
 
 export function viewport(canvas){
@@ -137,21 +179,44 @@ export function viewport(canvas){
  renderer.setClearColor(0,0)
  const cam=new T.OrthographicCamera(),tmp=new T.Box3()
  let W,H
- function paint(model,pos,yaw,elev,zoom,goal=false){
+ function paint(model,pos,yaw,elev,zoom,goal=false,cue=null){
   const w=canvas.clientWidth,h=canvas.clientHeight
   if(!w||!h)return
   const dpi=Math.min(devicePixelRatio,2)
   if(W!==w*dpi||H!==h*dpi){W=w*dpi;H=h*dpi;renderer.setSize(W,H,false)}
-  const box=model.pose(pos),c=box.getCenter(v()),s=box.getSize(v()).length()
+  model.highlight(cue)
+  const box=model.pose(pos)
+  const shot=cue?.shot
+  let width=w,height=h
+  if(shot){
+   const [x,y,z,az,el,cx,cy,span]=shot
+   cam.position.set(x,y,z)
+   cam.lookAt(v(x-Math.sin(az)*Math.cos(el),y-Math.sin(el),z-Math.cos(az)*Math.cos(el)))
+   cam.left=cx-span*cue.aspect/2;cam.right=cx+span*cue.aspect/2
+   cam.top=cy+span/2;cam.bottom=cy-span/2
+   cam.near=.1;cam.far=200
+   width=Math.min(w,h*cue.aspect);height=width/cue.aspect
+  }else{
+  const c=box.getCenter(v()),s=box.getSize(v()).length()
   const a=v(Math.sin(yaw)*Math.cos(elev),Math.sin(elev),Math.cos(yaw)*Math.cos(elev))
   cam.position.copy(c).addScaledVector(a,s*2);cam.lookAt(c);cam.updateMatrixWorld()
   tmp.copy(box).applyMatrix4(cam.matrixWorldInverse)
   const extent=tmp.getSize(v())
   const scale=Math.max(extent.y,extent.x*h/w)*(goal?1.08:1.02)/zoom
   cam.left=-scale*w/h/2;cam.right=-cam.left;cam.top=scale/2;cam.bottom=-cam.top
-  cam.near=s*.01;cam.far=s*5;cam.updateProjectionMatrix()
+  cam.near=s*.01;cam.far=s*5
+  }
+  cam.updateMatrixWorld();cam.updateProjectionMatrix()
+  renderer.setViewport((w-width)*dpi/2,(h-height)*dpi/2,width*dpi,height*dpi)
   renderer.render(model.scene,cam)
-  return Math.min(.9,extent.y/scale)
+  if(!cue)return []
+  const points=cue.pick&&shot?[cue.pick]:cue.pivots.map(pt=>{
+    const p=v(...pt).project(cam)
+    return [(1+p.x)/2,(1-p.y)/2]
+  })
+  return points.filter(([x,y])=>x>=0&&y>=0&&x<=1&&y<=1).map(([x,y])=>[
+    (w-width)/2+x*width,(h-height)/2+y*height
+  ])
  }
  return paint
 }

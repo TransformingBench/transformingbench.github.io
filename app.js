@@ -1,5 +1,6 @@
-import {words} from './words.js?v=8'
-import {unpack,rig,viewport} from './scene.js?v=8'
+import {timeline,interpolate} from './timeline.js'
+import {words} from './words.js?v=9'
+import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
 let preferred
@@ -90,7 +91,8 @@ function translate(){
  markSelection()
  select('arm',[['gt',t('gt')],...Object.entries(catalog.agents).map(([id,name])=>[id,name+'@Max'])],$('arm').value||query.get('arm')||'gt')
  runs(p)
- select('angle',t('angles').map((a,i)=>[i,a]),angle)
+ select('angle',[...t('angles').map((a,i)=>[i,a]),['agent',t('agentView')]],angle)
+ $('angle').lastElementChild.disabled=true
  select('speed',[.25,.5,1,2,4,8].map(v=>[v,v+'×']),$('speed').value||1)
  $('scores').replaceChildren()
  for(const [agent,s,j,e] of catalog.stats){
@@ -101,74 +103,152 @@ function translate(){
   tr.insertCell().append(button)
   for(const v of [2*s,j,e]) tr.insertCell().innerHTML='<div class="meter"><i><b style="width:'+v+'%"></b></i><span>'+Number(v.toFixed(1))+'%</span></div>'
  }
- if(log)readout()
+ if(log){readout();render()}
 }
 function url(){
  const p=new URLSearchParams({lang:langs[L],task:taskId,arm:$('arm').value})
  if($('attempt').value>1)p.set('attempt',$('attempt').value)
+ if(log&&withCalls&&n)p.set('call',Math.ceil(n))
  if(location.protocol!=='file:')history.replaceState(null,'','?'+p+location.hash)
 }
 function local(arr,original){
  if(!arr||!arr[L]||L===2&&arr[1]===arr[2]||/^[左右]?(躯干|胴体)$/.test(arr[L]))return arr?.[0]||original
  return arr[L].replace(/<[^>]*>/g,'')
 }
+let tools,steps=[],includeTools=true,withCalls=false,customAt=-1
+const currentStep=()=>steps[Math.ceil(n)-1]
+const label=id=>local(model.labels[id],id)
+const jumpTypes={toXray:e=>e.name==='view'&&e.xray,toPick:e=>e.pick,toMove:e=>e.motion}
+function setup(){
+ const key=armKey(),run=tools.data[key]
+ const available=key!=='gt'&&!run.incomplete
+ withCalls=available&&includeTools
+ steps=timeline(tools,key,log,withCalls)
+ $('modes').hidden=!available
+ $('calls').setAttribute('aria-pressed',String(withCalls))
+ $('moves').setAttribute('aria-pressed',String(!withCalls))
+ for(const [key,match] of Object.entries(jumpTypes))$(key).hidden=!steps.some(match)
+ $('seek').max=steps.length
+ $('ticks').replaceChildren()
+ steps.forEach((a,i)=>{
+  if(!a.motion?.c)return
+  const el=document.createElement('b')
+  el.style.left=100*(i+1)/steps.length+'%'
+  $('ticks').append(el)
+ })
+}
+function switchMode(calls){
+ if(!log||calls===withCalls)return
+ const prev=currentStep(),atEnd=n===steps.length
+ includeTools=calls;setup()
+ seek(!prev?0:atEnd?steps.length:withCalls?prev.call:prev.frame);url()
+}
+function describe(a){
+ const partial=tools.data[armKey()].incomplete
+ $('toolName').hidden=!a
+ $('toolName').textContent=a?.name||''
+ $('toolName').dataset.kind=a?.motion?.c?'block':a?.move?'motion':a?.view?'look':''
+ const el=$('detail')
+ if(!a){el.textContent=partial?t('partial'):taskId+' · '+task().title[L];return}
+ if(a.move){
+  el.textContent=a.ids.map((id,i)=>label(id)+'  '+a.values[i][0]+' → '+a.values[i][1]).join('   ·   ')
+ }else if(a.free)el.textContent=[t('noCharge'),a.ids.join(' + ')].filter(Boolean).join(' · ')
+ else if(a.unavailable)el.textContent=t('unavailable')
+ else if(a.view){
+  const v=a.view
+  const preset=['angle','front','back','left','right','top','bottom'].indexOf(v.camera||'angle')
+  const text=[v.subject==='target'?t('target'):t('live')]
+  if(a.xray)text.push('X-ray')
+  if(a.pick)text.push(a.hit?(a.hit==='fixed'?t('fixed'):label(a.hit)):t('miss'),a.pick.map(x=>x.toFixed(3)).join(', '))
+  else{
+   if(v.joint)text.push(label(v.joint))
+   if(v.yaw==null||v.pitch==null)text.push(preset<0?t('rearCall'):t('angles')[preset])
+   if(v.yaw!=null)text.push('↔ '+v.yaw+'°')
+   if(v.pitch!=null)text.push('↕ '+v.pitch+'°')
+   if(v.zoom!=null)text.push(v.zoom+'×')
+  }
+  el.textContent=text.join(' · ')
+ }else el.textContent=t(({observe:'observeCall',list_parts:'listCall',submit:'submitCall',give_up:'gave_up'})[a.name])
+}
 function readout(){
- const k=Math.floor(n),a=log[k-1],blocked=!!a?.c,meta=task().runs[armKey()]
- $('current').textContent=n?t('live'):t('start')
- $('step').textContent=t('step')+' '+k+' / '+log.length
- $('spent').textContent=t('spent')+' '+(a?.s||0)+' / '+task().b
- $('joints').textContent=a?a.j.map(id=>local(model.labels[id],id)).join(' + '):taskId+' · '+task().v
+ const k=Math.ceil(n),a=currentStep(),blocked=!!a?.motion?.c,meta=task().runs[armKey()]
+ const frame=a?.frame||0
+ $('current').textContent=n?(a?.view?.subject==='target'?t('target'):t('live')):t('start')
+ $('step').textContent=(withCalls?t('call'):t('step'))+' '+k+' / '+steps.length
+ $('spent').textContent=t('spent')+' '+(log[frame-1]?.s||0)+' / '+task().b
+ $('joints').textContent=a?[withCalls?t('step')+' '+frame+' / '+log.length:'',a.ids.join(' + ')].filter(Boolean).join(' · '):taskId+' · '+task().v
  $('joints').title=$('joints').textContent
+ describe(a)
  $('collision').hidden=!blocked
- $('collision').title=blocked?a.c.join(' ↔ '):''
+ $('collision').title=blocked?a.motion.c.join(' ↔ '):''
  $('note').hidden=blocked
- if(blocked)$('collision').textContent=t('hit')+' · '+a.c.map(x=>local(model.contact[x],x)).join(' ↔ ')
+ if(blocked)$('collision').textContent=t('hit')+' · '+a.motion.c.map(x=>local(model.contact[x],x)).join(' ↔ ')
  $('outcome').classList.toggle('fail',!!meta&&!meta[1])
  $('outcome').textContent=!meta?t('ref'):t('final')+' · '+(meta[0]!=='submitted'?t(meta[0]):t(meta[1]?'ok':'fail'))
  $('jointErr').hidden=!meta
  $('jointErr').title=t('jointInfo')
  $('jointErr').textContent=meta?'JointErr '+meta[3].toFixed(2)+'%':''
- $('prev').disabled=k===0;$('next').disabled=k===log.length
+ $('prev').disabled=k===0;$('next').disabled=k===steps.length
  $('seek').value=k
- $('ticks').style.setProperty('--p',100*n/log.length+'%')
+ $('ticks').style.setProperty('--p',100*n/steps.length+'%')
+ $('jumps').hidden=!withCalls
+ $('jumps').classList.toggle('center',!n||n===steps.length)
 }
 function render(){
  if(!log)return
- const middle=n>0&&n<log.length
+ const k=Math.ceil(n),a=currentStep(),mid=n>0&&n<steps.length
  const board=$('board')
- if(middle!==board.classList.contains('solo')){
-   board.classList.toggle('solo',middle)
-   $('current').textContent=n?t('live'):t('start')
+ board.classList.toggle('solo',mid)
+ if(!mid){
+  model.track(frames.gt)
+  const preview=n===0&&angle===0
+  paint(model,frames.gt.length,preview?.86:yaw,preview?.32:pitch,zoom,n===0)
+  const src=$('live'),dest=$('target')
+  dest.width=src.width;dest.height=src.height
+  dest.getContext('2d').drawImage(src,0,0)
  }
- if(!middle){
-   model.track(frames.gt)
-   const preview=n===0&&angle===0
-   paint(model,frames.gt.length,preview?.86:yaw,preview?.32:pitch,zoom,n===0)
-   const a=$('live'),b=$('target')
-   b.width=a.width;b.height=a.height
-   b.getContext('2d').drawImage(a,0,0)
-   model.track(log)
- }
- paint(model,n,yaw,pitch,zoom)
+ const goal=mid&&a.view?.subject==='target'
+ model.track(goal?frames.gt:log)
+ const f=n-k+1
+ const pos=goal?frames.gt.length:(a?.frame||0)-(a?.move?1-f:0)
+ const cue=mid?{...a,shot:customAt===k?null:a.shot}:null
+ if(cue?.move)cue.pivots=interpolate(a,f)
+ board.classList.toggle('recorded',!!cue?.shot)
+ const cameraOption=cue?.shot?'agent':String(Math.max(0,angle))
+ if($('angle').value!==cameraOption)$('angle').value=cameraOption
+ $('angle').lastElementChild.hidden=!cue?.shot
+ const points=paint(model,pos,yaw,pitch,zoom,false,cue)||[]
+ const marks=$('markers')
+ marks.classList.toggle('aim',!!cue?.pick)
+ if(cue)marks.style.setProperty('--mark',cue.color)
+ while(marks.childElementCount>points.length)marks.lastChild.remove()
+ points.forEach(([x,y],i)=>{
+  const dot=marks.children[i]||marks.appendChild(document.createElement('i'))
+  dot.style.left=x+'px';dot.style.top=y+'px'
+ })
 }
 function stop(){playing=false;cancelAnimationFrame(raf);playIcon()}
-function seek(k){stop();if(!log)return;n=Math.max(0,Math.min(k,log.length));render();readout()}
+function seek(k){
+ stop();if(!log)return
+ customAt=-1;n=Math.max(0,Math.min(k,steps.length))
+ render();readout()
+}
 function tick(now){
  if(!playing||!log)return
- let prev=Math.floor(n)
- n=Math.min(log.length,n+Math.max(0,Math.min(now-last,220))*Number($('speed').value)/600)
- for(let i=prev+1;i<Math.floor(n);i++)if(log[i-1]?.c){n=i;break}
+ const prev=Math.ceil(n)
+ n=Math.min(steps.length,n+Math.max(0,Math.min(now-last,220))*Number($('speed').value)/600)
+ for(let i=prev+1;i<Math.ceil(n);i++)if(steps[i-1]?.motion?.c){n=i;break}
  last=now
- if(Math.floor(n)!==prev)readout()
- else $('ticks').style.setProperty('--p',100*n/log.length+'%')
- render()
- if(n>=log.length)stop()
+ if(Math.ceil(n)!==prev||n===steps.length){customAt=-1;readout()}
+ else $('ticks').style.setProperty('--p',100*n/steps.length+'%')
+ if(currentStep()?.move||Math.ceil(n)!==prev||n===steps.length)render()
+ if(n>=steps.length){stop();url()}
  else raf=requestAnimationFrame(tick)
 }
 function toggle(){
  if(!log)return
- if(playing){seek(Math.floor(n));return}
- if(n>=log.length)seek(0)
+ if(playing){seek(Math.ceil(n));url();return}
+ if(n>=steps.length)seek(0)
  playing=true;playIcon();last=performance.now();raf=requestAnimationFrame(tick)
 }
 function camera(i){
@@ -176,7 +256,7 @@ function camera(i){
 }
 function error(e){console.error(e);$('message').hidden=false;$('message').textContent=t('error')}
 async function load(){
- stop();url();n=0;log=null
+ stop();n=0;log=null;url()
  const id=taskId
  markSelection()
  loader?.abort();const ctrl=loader=new AbortController()
@@ -185,9 +265,10 @@ async function load(){
   if(!paint)paint=viewport($('live'))
   if(cacheId!==id){
    const file=id+'.bin'
-   const [buf,logs]=await Promise.all(['models','tracks'].map(k=>unpack(k+'/'+file,ctrl.signal)))
+   const [buf,logs,events]=await Promise.all(['models','tracks','actions'].map(k=>unpack(k+'/'+file+(k==='tracks'&&id==='MP-11'?'?orientation=2':''),ctrl.signal)))
    if(ctrl.signal.aborted)return
-   model?.dispose();model=rig(buf)
+   tools=JSON.parse(new TextDecoder().decode(events))
+   model?.dispose();model=rig(buf,tools)
    // Distinguish different collision surfaces that share one translated part name.
    for(const i of [1,2]){
      const counts=new Map()
@@ -198,20 +279,22 @@ async function load(){
    cacheId=id;camera(0)
   }
   log=frames[armKey()]
-  model.track(log)
-  $('seek').max=log.length
-  $('ticks').replaceChildren()
-  log.forEach((a,i)=>{
-   if(!a.c)return
-   const el=document.createElement('b')
-   el.style.left=100*(i+1)/log.length+'%'
-   $('ticks').append(el)
-  })
+  customAt=-1
+  setup()
+  if(withCalls&&query.has('call'))n=Math.max(0,Math.min(steps.length,parseInt(query.get('call'),10)||0))
+  query.delete('call');url()
   $('message').hidden=true
   render();readout()
  }catch(e){if(!ctrl.signal.aborted)error(e)}
 }
 function resize(){if(log)render()}
+function manualCamera(){
+ const k=Math.ceil(n),a=currentStep()
+ if(customAt!==k&&a?.shot){
+  yaw=a.shot[3];pitch=a.shot[4];zoom=a.view.zoom||1
+ }
+ customAt=k
+}
 const pointers=new Map()
 let gap
 for(const canvas of [$('live'),$('target')]){
@@ -219,6 +302,7 @@ for(const canvas of [$('live'),$('target')]){
  canvas.onlostpointercapture=e=>pointers.delete(e.pointerId)
  canvas.onpointermove=e=>{
   if(!pointers.has(e.pointerId)||!log)return
+  manualCamera()
   const [x,y]=pointers.get(e.pointerId);pointers.set(e.pointerId,[e.clientX,e.clientY])
   if(pointers.size===2){
    const [a,b]=pointers.values(),d=Math.hypot(a[0]-b[0],a[1]-b[1])
@@ -230,6 +314,7 @@ for(const canvas of [$('live'),$('target')]){
  }
  canvas.onwheel=e=>{
   if(!log)return
+  manualCamera()
   e.preventDefault();zoom=Math.min(3,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));render()
  }
 }
@@ -284,12 +369,21 @@ async function init(){
   if(log&&cacheId===btn.dataset.task&&armKey()==='gt')seek(+btn.dataset.step)
  })
  $('attempt').onchange=load
+ $('calls').onclick=()=>switchMode(true)
+ $('moves').onclick=()=>switchMode(false)
+ for(const [id,match] of Object.entries(jumpTypes))$(id).onclick=()=>{
+  if(!log)return
+  let next=steps.findIndex((a,i)=>i>=Math.ceil(n)&&match(a))
+  if(next<0)next=steps.findIndex(match)
+  if(next>=0){seek(next+1);url()}
+ }
  $('play').onclick=toggle
- $('prev').onclick=()=>seek(Math.ceil(n)-1)
- $('next').onclick=()=>seek(Math.floor(n)+1)
+ $('prev').onclick=()=>{seek(Math.ceil(n)-1);url()}
+ $('next').onclick=()=>{seek(Math.floor(n)+1);url()}
  $('seek').oninput=e=>seek(Number(e.target.value))
- $('angle').onchange=()=>{camera(+$('angle').value);resize()}
- $('reset').onclick=()=>{camera(0);resize()}
+ $('seek').onchange=url
+ $('angle').onchange=()=>{customAt=Math.ceil(n);camera(+$('angle').value);resize()}
+ $('reset').onclick=()=>{customAt=-1;camera(0);resize()}
  $('full').onclick=async()=>{
    if(document.fullscreenElement){await document.exitFullscreen();return}
    if($('player').requestFullscreen){try{await $('player').requestFullscreen();return}catch{}}
