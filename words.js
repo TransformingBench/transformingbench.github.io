@@ -1,6 +1,6 @@
 export const words={
 gallery:['Choose a mechanism by its robot and target forms','选择模型，左图为人形，右图为目标形态','ロボットと目標形態の画像から機構を選択'],
-selection:['This viewer features 11 of the 50 tasks.','官网精选 11 道题。','全50課題のうち11課題を掲載しています。'],
+selection:['This viewer features 10 of the 50 tasks.','官网精选 10 道题。','全50課題のうち10課題を掲載しています。'],
 more:['All 50 tasks on Hugging Face (private)','完整 50 题见 Hugging Face（暂未公开）','全50課題は Hugging Face へ（非公開）'],
 outside:['This task is outside the selection. Showing MP-10 instead.','该题未列入精选回放，当前展示 MP-10。','この課題は掲載対象外のため、MP-10 を表示しています。'],
 explore:['3D replay','3D 回放','3D リプレイ'],bench:['Benchmark','基准介绍','ベンチマーク'],results:['Results','评测结果','評価結果'],
@@ -11,7 +11,7 @@ evaluation:['Evaluation','评测方法','評価方法'],toy:['Adapted toy','实�
 fig:['Two reference transformations. Select a pose to open that step in the 3D viewer.','两条参考变形路径。点击任一姿态，即可在上方的 3D 回放器中查看该步。','2 つの参照経路。姿勢を選択すると、その手順を 3D ビューアで確認できます。'],
 princeton:['Princeton University','普林斯顿大学','プリンストン大学'],tsinghua:['Tsinghua University','清华大学','清華大学'],equal:['* Equal contribution','* 共同一作','* 共同第一著者'],
 private:['Private','暂未公开','非公開'],soon:['Coming soon','即将上线','近日公開'],
-task:['Mechanism','选择机构','機構を選択'],agent:['Agent','智能体','エージェント'],attempt:['Run','试次','試行'],gt:['GT · Reference solution','GT · 参考解','GT · 参照解'],camera:['Camera','相机','カメラ'],reset:['Reset camera','重置相机','カメラを戻す'],full:['Toggle fullscreen','切换全屏','全画面表示を切替'],
+agent:['Agent','智能体','エージェント'],attempt:['Run','试次','試行'],gt:['GT · Reference solution','GT · 参考解','GT · 参照解'],camera:['Camera','相机','カメラ'],reset:['Reset camera','重置相机','カメラを戻す'],full:['Toggle fullscreen','切换全屏','全画面表示を切替'],
 angles:[['Perspective','Front','Rear','Left','Right','Top','Bottom'],['斜视角','正面','背面','左侧','右侧','顶部','底部'],['斜め','正面','背面','左側','右側','上面','下面']],
 start:['Start pose','起始姿态','初期姿勢'],live:['Current pose','当前姿态','現在の姿勢'],target:['Target form','目标形态','目標形態'],loading:['Loading 3D model…','正在加载 3D 模型…','3D モデルを読み込み中…'],
 drag:['Drag to rotate · Scroll to zoom','拖动旋转 · 滚轮缩放','ドラッグで回転 · スクロールで拡大縮小'],

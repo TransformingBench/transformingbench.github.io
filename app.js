@@ -1,4 +1,4 @@
-import {words} from './words.js?v=5'
+import {words} from './words.js?v=6'
 import {unpack,rig,viewport} from './scene.js?v=4'
 import {practice} from './practice.js?v=4'
 const $=id=>document.getElementById(id)
@@ -14,7 +14,6 @@ const icons={
  quote:'M4 6h6v7l-4 5H3l3-5H4zM15 6h6v7l-4 5h-3l3-5h-2z',
  copy:'M8 8h12v13H8zM4 16H3V3h12v2',
  download:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',
- box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
  bot:'M12 7V3H9M7 7h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3v-7q0-3 3-3M1.5 12v3M22.5 12v3M9 12v3M15 12v3',
  cam:'M3 7h4l2-3h6l2 3h4q1 0 1 1v11H2V8q0-1 1-1M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
  flag:'M5 21V4M5 5c6-5 8 4 15-1v10c-7 5-9-4-15 1',
@@ -25,7 +24,7 @@ const icons={
  link:'M6 18 18 6M6 6h12v12'}
 const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="'+(['play','pause'].includes(k)?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[k]+'"/></svg>'
 document.querySelectorAll('[data-i]').forEach(el=>el.innerHTML=icon(el.dataset.i))
-let catalog,model,frames,log,cacheId,paint,loader,raf,last=0,n=0,playing=false
+let taskId,catalog,model,frames,log,cacheId,paint,loader,raf,last=0,n=0,playing=false
 let angle=0,yaw=.52,pitch=.16,zoom=1
 const cams=[[.52,.16],[0,0],[Math.PI,0],[1.57,0],[-1.57,0],[0,1.57],[0,-1.57]]
 const select=(key,items,value)=>{
@@ -34,7 +33,7 @@ const select=(key,items,value)=>{
  if(items.some(([val])=>String(val)===String(value)))el.value=value
 }
 const armKey=()=>$('arm').value==='gt'?'gt':$('arm').value+'-'+$('attempt').value
-const task=()=>catalog.tasks[$('task').value]
+const task=()=>catalog.tasks[taskId]
 function runs(choice){
  const list=Object.keys(task().runs).filter(s=>s.startsWith($('arm').value+'-'))
  select('attempt',list.map(x=>[x.split('-')[1],t('attempt')+' '+x.split('-')[1]]),choice)
@@ -61,8 +60,8 @@ function buildGallery(){
   }
   button.append(pair,id)
   button.onclick=()=>{
-   $('task').value=id
-   $('task').dispatchEvent(new Event('change'))
+   taskId=id
+   changeReplay()
    if($('player').getBoundingClientRect().top<0)
     $('player').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
   }
@@ -72,7 +71,7 @@ function buildGallery(){
 function markSelection(){
  for(const button of $('gallery').children){
   const id=button.dataset.id
-  button.setAttribute('aria-pressed',String($('task').value===id))
+  button.setAttribute('aria-pressed',String(taskId===id))
   button.title=id+' · '+catalog.tasks[id].title[L]
   button.setAttribute('aria-label',button.title)
  }
@@ -88,7 +87,6 @@ function translate(){
  localizePractice()
  if(!catalog)return
  const p=$('attempt').value||query.get('attempt')
- select('task',Object.entries(catalog.tasks).map(([id,v])=>[id,id+' · '+v.title[L]]),$('task').value||query.get('task')||'MP-10')
  markSelection()
  select('arm',[['gt',t('gt')],...Object.entries(catalog.agents)],$('arm').value||query.get('arm')||'gt')
  runs(p)
@@ -106,7 +104,7 @@ function translate(){
  if(log)readout()
 }
 function url(){
- const p=new URLSearchParams({lang:langs[L],task:$('task').value,arm:$('arm').value})
+ const p=new URLSearchParams({lang:langs[L],task:taskId,arm:$('arm').value})
  if($('attempt').value>1)p.set('attempt',$('attempt').value)
  if(location.protocol!=='file:')history.replaceState(null,'','?'+p+location.hash)
 }
@@ -119,7 +117,7 @@ function readout(){
  $('current').textContent=k?t('live'):t('start')
  $('step').textContent=t('step')+' '+k+' / '+log.length
  $('spent').textContent=t('spent')+' '+(a?.s||0)+' / '+task().b
- $('joints').textContent=a?a.j.map(id=>local(model.labels[id],id)).join(' + '):$('task').value+' · '+task().v
+ $('joints').textContent=a?a.j.map(id=>local(model.labels[id],id)).join(' + '):taskId+' · '+task().v
  $('joints').title=$('joints').textContent
  $('collision').hidden=!blocked
  $('collision').title=blocked?a.c.join(' ↔ '):''
@@ -172,15 +170,14 @@ function camera(i){
 function error(e){console.error(e);$('message').hidden=false;$('message').textContent=t('error')}
 async function load(){
  stop();url();n=0;log=null
- const id=$('task').value
+ const id=taskId
  markSelection()
  loader?.abort();const ctrl=loader=new AbortController()
  $('message').hidden=false;$('message').textContent=t('loading')
  try{
   if(!paint)paint=viewport($('live'))
   if(cacheId!==id){
-   // Keep stale, pre-correction UT-R10 poses out of browser caches.
-   const file=id+'.bin'+(id==='UT-R10'?'?rig=2':'')
+   const file=id+'.bin'
    const [buf,logs]=await Promise.all(['models','tracks'].map(k=>unpack(k+'/'+file,ctrl.signal)))
    if(ctrl.signal.aborted)return
    model?.dispose();model=rig(buf)
@@ -252,20 +249,25 @@ $('copy').onclick=async()=>{
  clearTimeout(feedback)
  feedback=setTimeout(()=>{$('copyText').textContent=t('copy')},1800)
 }
+function changeReplay(){
+ $('retired').hidden=true
+ runs(1)
+ load()
+}
 async function init(){
  translate()
- catalog=await fetch('catalog.json?v=5').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=6').then(r=>r.json())
  buildGallery()
- if(['UT10','UT-10','UTR10'].includes(query.get('task')?.toUpperCase()))query.set('task','UT-R10')
  if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
   $('retired').hidden=false
   query.delete('task');query.delete('arm');query.delete('attempt')
  }
+ taskId=query.get('task')||'MP-10'
  translate()
  document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{L=langs.indexOf(el.dataset.lang);try{localStorage.setItem('lang',langs[L])}catch{}translate();url()})
- $('task').onchange=$('arm').onchange=()=>{$('retired').hidden=true;runs(1);load()}
+ $('arm').onchange=changeReplay
  document.querySelectorAll('.sequence button').forEach(btn=>btn.onclick=async()=>{
-  $('task').value=btn.dataset.task
+  taskId=btn.dataset.task
   $('arm').value='gt'
   runs(1)
   camera(0)
