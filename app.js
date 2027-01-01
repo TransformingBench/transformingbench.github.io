@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=12'
+import {words} from './words.js?v=13'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -44,8 +44,23 @@ function playIcon(){
  $('play').title=t(playing?'pause':'play')
  $('play').setAttribute('aria-label',$('play').title)
 }
-const localizePractice=()=>$('practice').contentWindow?.postMessage({lang:langs[L]},location.origin)
-$('practice').addEventListener('load',localizePractice)
+const localizePractice=()=>{
+ const lang=langs[L]
+ const button=$('workbench').contentDocument?.getElementById(['langEN','langCN','langJP'][L])
+ if(button&&button.getAttribute('aria-pressed')!=='true')button.click()
+ if($('practice').hasAttribute('src'))$('practice').contentWindow.postMessage({lang},location.origin)
+}
+for(const id of ['workbench','practice'])$(id).addEventListener('load',localizePractice)
+function chooseMode(timed){
+ const trial=$('practice')
+ $('free').setAttribute('aria-pressed',String(!timed))
+ $('timed').setAttribute('aria-pressed',String(timed))
+ $('workbench').hidden=$('freeHint').hidden=timed
+ trial.hidden=$('trialHint').hidden=!timed
+ if(timed&&!trial.hasAttribute('src'))trial.src=trial.dataset.src
+}
+$('free').onclick=()=>chooseMode(false)
+$('timed').onclick=()=>chooseMode(true)
 function buildGallery(){
  for(const id of Object.keys(catalog.tasks)){
   const button=document.createElement('button')

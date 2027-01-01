@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=12">
-<script type="module" src="app.js?v=12"></script>
+<link rel="stylesheet" href="style.css?v=13">
+<script type="module" src="app.js?v=13"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -87,7 +87,7 @@
 </div>
 </div>
 <div id="gallery" role="group" data-label="gallery"></div>
-<p class="caption"><span data-t="caption"></span> <a class="hands-on" href="#tools" data-t="handsOn"></a></p>
+<p class="caption"><span data-t="caption"></span> <a class="hands-on" href="#try-it" data-t="handsOn"></a></p>
 <p class="more"><span data-t="selection"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
 </section>
 <section class="text wrap" id="results"><h2 data-t="board"></h2><p data-t="protocol"></p>
@@ -117,8 +117,19 @@
 <section class="wrap" id="tools">
 <h2 data-t="tools">Tools</h2>
 <div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p><code>observe · list_parts · view · pick</code></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p><code>move_to · move_by · move_part</code></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p><code>submit · give_up</code></article></div>
-<iframe id="practice" src="mp10/" loading="lazy" title="MP-10 · Hard T1" allowfullscreen></iframe>
-<p class="caption" data-t="practiceNote"></p>
+<div id="try-it">
+ <div class="work-head">
+  <h3 data-t="tryTitle">Try it · MP-10</h3>
+  <div class="work-mode">
+   <button id="free" aria-controls="workbench" aria-pressed="true" data-t="free">Free play</button>
+   <button id="timed" aria-controls="practice" aria-pressed="false" data-t="timed">Timed challenge</button>
+  </div>
+ </div>
+ <p class="work-hint" id="freeHint" data-t="freeHint"></p>
+ <p class="work-hint" id="trialHint" data-t="practiceNote" hidden></p>
+ <iframe id="workbench" src="mp10/workbench.html#T1" loading="lazy" title="MP-10 · Workbench" allowfullscreen></iframe>
+ <iframe id="practice" data-src="mp10/?v=2" title="MP-10 · Hard T1" allowfullscreen hidden></iframe>
+</div>
 </section>
 <section class="text wrap" id="evaluation">
 <h2 data-t="evaluation">Evaluation</h2>

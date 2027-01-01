@@ -188,7 +188,7 @@ function endMessage(){
 }
 function report(){
  $('verdict').textContent=t(result.pass?'pass':'fail')
- $('stats').textContent=t('worst')+' '+result.worst.toFixed(4)+'%  (≤ 0.1%)\nJointAcc '+result.acc.toFixed(2)+'%   ·   JointErr '+result.err.toFixed(2)+'%'
+ $('stats').textContent=t('worst')+' '+result.worst.toFixed(4)+'%  '+(result.pass?'≤':'>')+' 0.1%\nJointAcc '+result.acc.toFixed(2)+'%   ·   JointErr '+result.err.toFixed(2)+'%'
  $('scores').replaceChildren(...cameras.map(id=>{
   const row=document.createElement('span'),b=document.createElement('b')
   b.textContent=result.scores[id].distance.toFixed(4)+'%'

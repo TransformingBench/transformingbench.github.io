@@ -144,9 +144,21 @@ footer a{margin-left:auto;white-space:nowrap}
 #tools{margin-top:64px}
 .methods code{display:block;color:#54637b;font:12px/1.45 ui-monospace,monospace;margin-top:12px}
 .hands-on{color:#1364af;font-weight:580;white-space:nowrap}
-#practice{width:100%;height:696px;display:block;margin:32px auto 0;border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 20px #19273f10;background:#f5f8fd}
-#practice:fullscreen{border:0;border-radius:0;margin:0;height:100%}
-@media(max-width:770px){#practice{height:1050px}.methods code{font-size:11px}}
+#try-it{margin:32px auto 0;scroll-margin-top:16px}
+.work-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 15px}
+.work-head h3{margin:0;font:650 21px Space,Inter,sans-serif;letter-spacing:-.02em}
+.work-mode{display:flex;gap:3px;padding:3px;background:#eef2f7;border-radius:10px}
+.work-mode button{padding:0 13px;font-size:13px;font-weight:550;color:#45566c;height:32px}
+.work-mode button[aria-pressed=true]{background:white;color:#1364af;box-shadow:0 1px 4px #223e6020}
+.work-hint{font-size:13px;color:var(--muted);margin:9px 0 14px}
+#try-it iframe{display:block;width:100%;height:clamp(680px,81vh,840px);border:1px solid var(--line);border-radius:14px;box-shadow:0 4px 20px #19273f10;background:#f5f8fd}
+#try-it iframe:fullscreen{border:0;border-radius:0;height:100%}
+@media(max-width:770px){
+ #try-it #practice{height:1050px}
+ #try-it #workbench{height:clamp(760px,97svh,940px)}
+ .methods code{font-size:11px}
+ .work-mode button{font-size:12px;padding:0 9px}
+}
 /* Endpoint gallery. Only the active mechanism loads its 3D data. */
 #gallery{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));max-width:910px;gap:7px;margin:14px auto 0}
 #gallery button{display:flex;flex-direction:column;min-width:0;height:auto;gap:4px;padding:6px 3px;border:1px solid var(--line);border-radius:8px;color:#3d4b61;font:600 11px/1.25 Inter,sans-serif}
