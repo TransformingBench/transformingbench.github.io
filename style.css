@@ -86,3 +86,7 @@ footer.wrap{border-top:1px solid var(--line);padding:26px 0 44px;gap:13px;margin
  .board{height:clamp(277px,calc(100vh - 448px),408px)}.bar{padding:9px 16px}.controls{padding-bottom:12px}
 }
 @media(max-width:640px){.names{gap:14px}.langs button{padding-inline:5px}.end:after{bottom:22%}.note{font-size:9px;bottom:4px}.info>div:last-child{gap:4px}#collision{font-size:10px;bottom:4px;line-height:1.25}}
+
+.methods{margin-top:28px}
+.intro .names span{white-space:nowrap}
+@media(max-width:380px){.names{gap:7px}.affil{font-size:9px;gap:5px}.brand{font-size:14px}.langs button{padding-inline:4px}}

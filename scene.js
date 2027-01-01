@@ -92,7 +92,10 @@ export function rig(buffer){
  mesh.frustumCulled=false;scene.add(mesh)
  const box=new T.Box3(),temp=new T.Box3(),quat=new T.Quaternion()
  let frames=[],at=-1
+ const paths=new WeakMap()
  function track(arr){
+   at=-1
+   if(paths.has(arr)){frames=paths.get(arr);return}
    const base=parts.slice()
    frames=[base.slice()]
    for(const a of arr){
@@ -101,7 +104,7 @@ export function rig(buffer){
        frames.push(base.slice())
      }
    }
-   at=-1
+   paths.set(arr,frames)
  }
  function pose(step){
    let t=step*3,i=Math.floor(t),frac=t-i

@@ -2,7 +2,9 @@ import {words} from './words.js'
 import {unpack,rig,viewport} from './scene.js'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
-let L=Math.max(0,langs.indexOf(query.get('lang')||localStorage.getItem('lang')||navigator.language.slice(0,2)))
+let preferred
+try{preferred=localStorage.getItem('lang')}catch{}
+let L=Math.max(0,langs.indexOf(query.get('lang')||preferred||navigator.language.slice(0,2)))
 const t=k=>words[k][L]
 const icons={
  box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
@@ -65,7 +67,7 @@ function translate(){
 function url(){
  const p=new URLSearchParams({lang:langs[L],task:$('task').value,arm:$('arm').value})
  if($('attempt').value>1)p.set('attempt',$('attempt').value)
- history.replaceState(null,'','?'+p+location.hash)
+ if(location.protocol!=='file:')history.replaceState(null,'','?'+p+location.hash)
 }
 function local(arr,original){
  if(!arr||!arr[L]||L===2&&arr[1]===arr[2]||/^[左右]?(躯干|胴体)$/.test(arr[L]))return arr?.[0]||original
@@ -95,7 +97,7 @@ function render(both=false){
  if(!log)return
  if(both){
    model.track(frames.gt)
-   paint(model,frames.gt.length,angle===0?.86:yaw,angle===0?.32:pitch,1,true)
+   paint(model,frames.gt.length,angle===0?.86:yaw,angle===0?.32:pitch,zoom,true)
    const a=$('live'),b=$('target')
    b.width=a.width;b.height=a.height
    b.getContext('2d').drawImage(a,0,0)
@@ -109,6 +111,7 @@ function tick(now){
  if(!playing||!log)return
  let prev=Math.floor(n)
  n=Math.min(log.length,n+Math.max(0,Math.min(now-last,220))*Number($('speed').value)/600)
+ for(let i=prev+1;i<Math.floor(n);i++)if(log[i-1]?.c){n=i;break}
  last=now
  if(Math.floor(n)!==prev)readout()
  else $('ticks').style.setProperty('--p',100*n/log.length+'%')
@@ -185,7 +188,7 @@ async function init(){
  translate()
  catalog=await fetch('catalog.json').then(r=>r.json())
  translate()
- document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{L=langs.indexOf(el.dataset.lang);localStorage.setItem('lang',langs[L]);translate();url()})
+ document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{L=langs.indexOf(el.dataset.lang);try{localStorage.setItem('lang',langs[L])}catch{}translate();url()})
  $('task').onchange=$('arm').onchange=()=>{runs(1);load()}
  $('attempt').onchange=load
  $('play').onclick=toggle
