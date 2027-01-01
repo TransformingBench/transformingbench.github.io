@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TransformingBench · Interactive spatial reasoning</title>
+<title>TransformingBench: Benchmarking Spatial Long Horizon Reason and Act with Transformers Robots in Disguise</title>
+<link rel="canonical" href="https://transformingbench.github.io/">
+<link rel="alternate" type="application/x-bibtex" href="citation.bib" title="BibTeX">
+<meta name="citation_title" content="TransformingBench: Benchmarking Spatial Long Horizon Reason and Act with Transformers Robots in Disguise">
+<meta name="citation_author" content="Jingzhe Shi">
+<meta name="citation_author" content="Qinwei Ma">
+<meta name="citation_author" content="Alex Lamb">
 <meta name="description" content="Explore 50 robot transformations, play reference solutions and compare 517 agent trajectories in 3D.">
 <meta property="og:title" content="TransformingBench">
 <meta property="og:description" content="Can agents reason through a robot transformation? Explore 50 mechanisms in 3D.">
@@ -10,27 +16,31 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
-<script type="module" src="app.js"></script>
+<link rel="stylesheet" href="style.css?v=2">
+<script type="module" src="app.js?v=2"></script>
 </head>
 <body>
 <header><div class="wrap nav">
-<a class="brand" href="#top"><img src="assets/mark.svg" width="29" height="29" alt="">TransformingBench</a>
-<nav><a href="#replay" data-t="explore"></a><a href="#benchmark" data-t="bench"></a><a href="#results" data-t="results"></a></nav>
+
+<nav><a href="#replay" data-t="explore"></a><a href="#benchmark" data-t="bench"></a><a href="#results" data-t="results"></a><a href="#citation" data-t="cite"></a></nav>
 <div class="langs" role="group" aria-label="Language"><button lang="en" data-lang="en">EN</button><button lang="zh" data-lang="zh">中文</button><button lang="ja" data-lang="ja">日本語</button></div>
 </div></header>
 <main id="top">
 <section class="intro wrap">
-<h1>Transforming<span>Bench</span></h1>
-<p class="subtitle" data-t="tag"></p>
-<div class="names"><span>Jingzhe Shi<sup>1*</sup></span><span>Qinwei Ma<sup>2*</sup></span><span>Alex Lamb<sup>2</sup></span></div>
+<h1><img src="assets/mark.svg" width="48" height="48" alt="">TransformingBench</h1>
+<p class="subtitle" data-t="tag">Benchmarking Spatial Long Horizon Reason and Act with Transformers Robots in Disguise</p>
+<div class="names"><span>Jingzhe Shi<sup>*1</sup>,</span> <span>Qinwei Ma<sup>*2</sup>,</span> <span>Alex Lamb<sup>2</sup></span></div>
 <div class="affil"><span><sup>1</sup><span data-t="princeton"></span></span><span><sup>2</sup><span data-t="tsinghua"></span></span><span data-t="equal"></span></div>
 <div class="links">
-<a class="repo" href="https://github.com/JingzheShi/TransformingBench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.11.79-.25.79-.56v-2.2c-3.25.71-3.94-1.39-3.94-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.09 1.8 1.21 1.8 1.21 1.04 1.79 2.74 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.6-.3-5.33-1.3-5.33-5.8 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.11-3.1 0 0 .99-.32 3.23 1.2a11.6 11.6 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1a4.5 4.5 0 0 1 1.21 3.14c0 4.51-2.74 5.5-5.35 5.79.42.37.79 1.08.79 2.18v3.23c0 .32.21.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></svg>GitHub <span data-t="private"></span></a>
-<span class="paper" aria-disabled="true"><b>arXiv</b><span data-t="soon"></span></span>
+<a class="paper" aria-disabled="true" data-arxiv><i data-i="paper"></i><b>arXiv</b><small data-t="soon"></small></a>
+<a class="repo" href="https://github.com/JingzheShi/TransformingBench" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.58.11.79-.25.79-.56v-2.2c-3.25.71-3.94-1.39-3.94-1.39-.53-1.35-1.3-1.71-1.3-1.71-1.07-.73.08-.72.08-.72 1.18.09 1.8 1.21 1.8 1.21 1.04 1.79 2.74 1.27 3.4.97.11-.76.41-1.27.74-1.56-2.6-.3-5.33-1.3-5.33-5.8 0-1.28.46-2.32 1.21-3.14-.12-.3-.52-1.49.11-3.1 0 0 .99-.32 3.23 1.2a11.6 11.6 0 0 1 5.85 0c2.24-1.52 3.22-1.2 3.22-1.2.64 1.61.24 2.8.12 3.1a4.5 4.5 0 0 1 1.21 3.14c0 4.51-2.74 5.5-5.35 5.79.42.37.79 1.08.79 2.18v3.23c0 .32.21.68.8.56A11.7 11.7 0 0 0 12 .6Z"/></svg><span data-t="code">Code</span><small data-t="private"></small></a>
+<a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><i data-i="database"></i><span data-t="dataset">Dataset</span><small data-t="private"></small></a>
+<a href="#results"><i data-i="bars"></i><span data-t="board"></span></a>
+<a href="#citation"><i data-i="quote"></i><span data-t="cite">Citation</span></a>
 </div>
 </section>
 <section id="replay" class="wrap">
+<h2 data-t="explore">3D replay</h2>
 <div class="player" id="player">
 <div class="bar">
 <label class="select"><i data-i="box"></i><select id="task" data-label="task"></select></label>
@@ -67,16 +77,48 @@
 <p class="caption" data-t="caption"></p>
 </section>
 <section class="text wrap" id="benchmark">
-<div class="kicker" data-t="bench"></div>
+
 <h2 data-t="heading"></h2><p data-t="intro"></p>
 <div class="stats"><div><b>30</b><span data-t="adapted"></span></div><div><b>20</b><span data-t="original"></span></div><div><b>9</b><span data-t="models"></span></div><div><b>517</b><span data-t="runs"></span></div></div>
 <p class="construction" data-t="construction"></p>
+<figure class="paths">
+<div class="sequence"><div class="source"><strong>MP-10</strong><span data-t="toy"></span></div>
+<button data-task="MP-10" data-step="0"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-0.webp"><span><span data-t="step"></span> 0</span></button>
+<button data-task="MP-10" data-step="24"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-24.webp"><span><span data-t="step"></span> 24</span></button>
+<button data-task="MP-10" data-step="47"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-47.webp"><span><span data-t="step"></span> 47</span></button>
+<button data-task="MP-10" data-step="73"><img loading="lazy" width="440" height="340" alt="MP-10" src="assets/MP-10-73.webp"><span><span data-t="step"></span> 73</span></button>
+</div>
+<div class="sequence"><div class="source"><strong>NX-20</strong><span data-t="design"></span></div>
+<button data-task="NX-20" data-step="0"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-0.webp"><span><span data-t="step"></span> 0</span></button>
+<button data-task="NX-20" data-step="76"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-76.webp"><span><span data-t="step"></span> 76</span></button>
+<button data-task="NX-20" data-step="148"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-148.webp"><span><span data-t="step"></span> 148</span></button>
+<button data-task="NX-20" data-step="221"><img loading="lazy" width="440" height="340" alt="NX-20" src="assets/NX-20-221.webp"><span><span data-t="step"></span> 221</span></button>
+</div>
+<figcaption class="caption" data-t="fig"></figcaption></figure>
+<h2 data-t="evaluation"></h2>
 <div class="methods"><article><i data-i="cam"></i><h3 data-t="observe"></h3><p data-t="observeText"></p></article><article><i data-i="axes"></i><h3 data-t="move"></h3><p data-t="moveText"></p></article><article><i data-i="flag"></i><h3 data-t="submit"></h3><p data-t="submitText"></p></article></div>
 </section>
-<section class="text wrap" id="results"><div class="kicker" data-t="results"></div><h2 data-t="compare"></h2><p data-t="protocol"></p>
+<section class="text wrap" id="results"><h2 data-t="compare"></h2><p data-t="protocol"></p>
 <div class="sheet"><table><thead><tr><th data-t="agent"></th><th data-t="sr"></th><th data-t="joint"></th><th data-t="err"></th></tr></thead><tbody id="scores"></tbody></table></div>
 <p class="caption" data-t="legend"></p><p class="pass" data-t="pass3"></p>
 </section>
+<section class="wrap text" id="citation" aria-labelledby="citation-title">
+<h2 id="citation-title" data-t="cite">Citation</h2>
+<div class="citebar">
+<strong>BibTeX</strong>
+<a data-arxiv aria-disabled="true">arXiv <small data-t="soon"></small></a>
+<a href="citation.bib" download="TransformingBench.bib"><i data-i="download"></i>.bib</a>
+<button id="copy" type="button"><i data-i="copy"></i><span id="copyText" aria-live="polite" data-t="copy"></span></button>
+</div>
+<pre><code id="bib">@misc{shi2027transformingbench,
+  title  = {{TransformingBench}: Benchmarking Spatial Long Horizon Reason and Act
+            with {Transformers Robots in Disguise}},
+  author = {Shi, Jingzhe and Ma, Qinwei and Lamb, Alex},
+  year   = {2027},
+  url    = {https://transformingbench.github.io/}
+}</code></pre>
+<div class="schools"><span data-t="princeton"></span><span data-t="tsinghua"></span></div>
+</section>
 </main>
-<footer class="wrap"><img src="assets/mark.svg" width="23" height="23" alt=""><span data-t="footer"></span><a href="https://github.com/JingzheShi/TransformingBench">GitHub ↗</a></footer>
+<footer><div class="wrap"><img src="assets/mark.svg" width="23" height="23" alt=""><span data-t="footer"></span><a href="https://github.com/JingzheShi/TransformingBench">GitHub ↗</a></div></footer>
 </body></html>

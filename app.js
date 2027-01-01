@@ -1,4 +1,4 @@
-import {words} from './words.js'
+import {words} from './words.js?v=2'
 import {unpack,rig,viewport} from './scene.js'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -7,6 +7,12 @@ try{preferred=localStorage.getItem('lang')}catch{}
 let L=Math.max(0,langs.indexOf(query.get('lang')||preferred||navigator.language.slice(0,2)))
 const t=k=>words[k][L]
 const icons={
+ paper:'M5 2h9l5 5v15H5zM14 2v6h5M8 12h8M8 16h6',
+ database:'M3 6a9 3.5 0 1 0 18 0 9 3.5 0 1 0-18 0v12a9 3.5 0 0 0 18 0V6M3 12a9 3.5 0 0 0 18 0',
+ bars:'M3 20h18M4 17v-6h3v6zM11 17V4h3v13zM18 17V8h3v9z',
+ quote:'M4 6h6v7l-4 5H3l3-5H4zM15 6h6v7l-4 5h-3l3-5h-2z',
+ copy:'M8 8h12v13H8zM4 16H3V3h12v2',
+ download:'M12 3v12M7 10l5 5 5-5M4 16v5h16v-5',
  box:'M3 7l9-5 9 5v10l-9 5-9-5zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5',
  bot:'M12 7V3H9M7 7h10q3 0 3 3v7q0 3-3 3H7q-3 0-3-3v-7q0-3 3-3M1.5 12v3M22.5 12v3M9 12v3M15 12v3',
  cam:'M3 7h4l2-3h6l2 3h4q1 0 1 1v11H2V8q0-1 1-1M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0',
@@ -184,12 +190,45 @@ for(const canvas of [$('live'),$('target')]){
   e.preventDefault();zoom=Math.min(3,Math.max(.5,zoom*Math.exp(-e.deltaY*.001)));render()
  }
 }
+// Add the paper URL here once the arXiv identifier has been issued.
+const arxivURL=''
+if(arxivURL)for(const el of document.querySelectorAll('[data-arxiv]')){
+ el.href=arxivURL
+ el.removeAttribute('aria-disabled')
+ el.querySelector('small').remove()
+}
+let feedback
+$('copy').onclick=async()=>{
+ const code=$('bib')
+ let label='copied'
+ try{await navigator.clipboard.writeText(code.textContent+'\n')}
+ catch{
+  const selection=getSelection()
+  const range=document.createRange()
+  range.selectNodeContents(code)
+  selection.removeAllRanges()
+  selection.addRange(range)
+  label='select'
+ }
+ $('copyText').textContent=t(label)
+ clearTimeout(feedback)
+ feedback=setTimeout(()=>{$('copyText').textContent=t('copy')},1800)
+}
 async function init(){
  translate()
  catalog=await fetch('catalog.json').then(r=>r.json())
  translate()
  document.querySelectorAll('[data-lang]').forEach(el=>el.onclick=()=>{L=langs.indexOf(el.dataset.lang);try{localStorage.setItem('lang',langs[L])}catch{}translate();url()})
  $('task').onchange=$('arm').onchange=()=>{runs(1);load()}
+ document.querySelectorAll('.sequence button').forEach(btn=>btn.onclick=async()=>{
+  $('task').value=btn.dataset.task
+  $('arm').value='gt'
+  runs(1)
+  camera(0)
+  $('replay').scrollIntoView({behavior:'smooth'})
+  await load()
+  if(log&&cacheId===btn.dataset.task&&armKey()==='gt')seek(+btn.dataset.step)
+ })
  $('attempt').onchange=load
  $('play').onclick=toggle
  $('prev').onclick=()=>seek(Math.ceil(n)-1)

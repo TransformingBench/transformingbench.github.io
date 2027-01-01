@@ -8,6 +8,8 @@ The viewer loads only the selected mechanism and its display tracks. It renders 
 
 For local preview, serve the root over HTTP with `python3 -m http.server --bind 127.0.0.1 8000`. Open http://127.0.0.1:8000 in a recent browser with WebGL 2 and gzip DecompressionStream support.
 
-The [benchmark repository](https://github.com/JingzheShi/TransformingBench) is currently private. Paper link forthcoming. This website contains display assets for research visualization. The evaluation harness and private records are separate. Product names and marks belong to their respective owners.
+The [benchmark repository](https://github.com/JingzheShi/TransformingBench) is currently private. The [citation section](https://transformingbench.github.io/#citation) includes a copyable [BibTeX entry](citation.bib). The paper link is pending. This website contains display assets for research visualization. The evaluation harness and private records are separate. Product names and marks belong to their respective owners.
+
+The page layout takes inspiration from [PRISM-Physics](https://open-prism.github.io/PRISM-Physics/). All transformation examples are rendered from TransformingBench.
 
 Three.js is distributed under its [MIT license](assets/three-LICENSE.txt). Inter and Space Grotesk are distributed under the SIL Open Font License ([Inter](assets/inter-LICENSE.txt), [Space Grotesk](assets/space-grotesk-LICENSE.txt)).
