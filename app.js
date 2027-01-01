@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=17'
+import {words} from './words.js?v=18'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -92,6 +92,57 @@ function markSelection(){
   button.setAttribute('aria-label',button.title)
  }
 }
+let rankMetric='err'
+const rankButtons=document.querySelectorAll('[data-rank]')
+for(const btn of rankButtons)btn.onclick=()=>{
+ rankMetric=btn.dataset.rank
+ rankModels()
+}
+function rankModels(){
+ for(const btn of rankButtons){
+  const key=btn.dataset.rank
+  btn.title=t('rankBy')+' · '+t(key)
+  btn.setAttribute('aria-label',btn.title)
+  if(key===rankMetric)btn.parentElement.setAttribute('aria-sort','descending')
+  else btn.parentElement.removeAttribute('aria-sort')
+ }
+ const rows=catalog.stats.map(([agent,solved,joint,err])=>({agent,sr:solved*2,joint,err}))
+ rows.sort((a,b)=>b[rankMetric]-a[rankMetric]||b.err-a.err)
+ const body=$('scores')
+ body.replaceChildren()
+ let rank=0
+ rows.forEach((row,i)=>{
+  if(!i||row[rankMetric]!==rows[i-1][rankMetric])rank=i+1
+  const tr=body.insertRow()
+  const number=tr.insertCell()
+  number.className='rank'
+  number.textContent=rank
+  const name=document.createElement('th')
+  name.scope='row'
+  name.className='who'
+  const button=document.createElement('button')
+  button.title=t('replayRun')+' · '+catalog.agents[row.agent]
+  button.innerHTML=icon('play')+'<span>'+catalog.agents[row.agent]+'</span>'
+  button.onclick=()=>{$('arm').value=row.agent;runs(1);load();$('replay').scrollIntoView({behavior:'smooth'})}
+  name.append(button)
+  tr.append(name)
+  const plot=tr.insertCell()
+  plot.className='plot'
+  plot.setAttribute('aria-hidden','true')
+  const bars=document.createElement('div')
+  plot.append(bars)
+  for(const metric of ['sr','joint','err']){
+   const v=row[metric],bar=document.createElement('i')
+   bar.className=metric
+   bar.style.width=v+'%'
+   bars.append(bar)
+   const cell=tr.insertCell()
+   cell.className=metric+(metric===rankMetric?' sorted':'')
+   cell.textContent=(metric==='sr'?v:v.toFixed(2))+'%'
+   if(metric==='sr')cell.title=(v/2)+' / 50'
+  }
+ })
+}
 function translate(){
  document.documentElement.lang=langs[L]
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
@@ -108,15 +159,7 @@ function translate(){
  select('angle',[...t('angles').map((a,i)=>[i,a]),['agent',t('agentView')]],angle)
  $('angle').lastElementChild.disabled=true
  select('speed',[.25,.5,1,2,4,8].map(v=>[v,v+'×']),$('speed').value||1)
- $('scores').replaceChildren()
- for(const [agent,s,j,e] of catalog.stats){
-  const tr=$('scores').insertRow()
-  const button=document.createElement('button')
-  button.innerHTML=catalog.agents[agent]+icon('link')
-  button.onclick=()=>{$('arm').value=agent;runs(1);load();$('replay').scrollIntoView({behavior:'smooth'})}
-  tr.insertCell().append(button)
-  for(const v of [2*s,j,e]) tr.insertCell().innerHTML='<div class="meter"><i><b style="width:'+v+'%"></b></i><span>'+Number(v.toFixed(1))+'%</span></div>'
- }
+ rankModels()
  if(log){readout();render()}
 }
 function url(){

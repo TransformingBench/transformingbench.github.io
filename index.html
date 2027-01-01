@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=16">
-<script type="module" src="app.js?v=17"></script>
+<link rel="stylesheet" href="style.css?v=18">
+<script type="module" src="app.js?v=18"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -86,11 +86,25 @@
 </div>
 <div id="gallery" role="group" data-label="gallery"></div>
 <p class="caption"><span data-t="caption"></span> <a class="hands-on" href="#try-it" data-t="handsOn"></a></p>
-<p class="more"><span data-t="selection"></span> <a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
+<p class="more"><a href="https://huggingface.co/datasets/shijz/TransformingBench" target="_blank" rel="noopener"><span data-t="more"></span> ↗</a></p>
 </section>
-<section class="text wrap" id="results"><h2 data-t="board"></h2><p data-t="protocol"></p>
-<div class="sheet"><table><thead><tr><th data-t="agent"></th><th data-t="sr"></th><th data-t="joint"></th><th data-t="err"></th></tr></thead><tbody id="scores"></tbody></table></div>
-<p class="caption" data-t="legend"></p><p class="pass" data-t="pass3"></p>
+<section class="wrap" id="results" aria-labelledby="rankingTitle">
+<h2 id="rankingTitle" data-t="board"></h2>
+<p class="protocol" data-t="protocol"></p>
+<table class="rankings" aria-labelledby="rankingTitle" aria-describedby="rankHint">
+<thead><tr>
+<th scope="col" class="rank">#</th>
+<th scope="col" class="who" data-t="agent"></th>
+<th class="plot" aria-hidden="true"><div class="scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100%</span></div></th>
+<th scope="col" class="sr"><button data-rank="sr">SR</button></th>
+<th scope="col" class="joint"><button data-rank="joint">JointAcc</button></th>
+<th scope="col" class="err"><button data-rank="err">1 − JointErr</button></th>
+</tr></thead>
+<tbody id="scores"></tbody>
+</table>
+<p id="rankHint" data-t="rankHint"></p>
+<div class="retry"><strong>Pass@3</strong><span data-t="pass3"></span><b>26% <i data-i="arrow"></i> 44%</b></div>
+<p class="caption" data-t="legend"></p>
 </section>
 <section class="text wrap" id="benchmark">
 
