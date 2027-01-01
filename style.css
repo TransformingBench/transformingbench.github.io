@@ -148,14 +148,14 @@ footer a{margin-left:auto;white-space:nowrap}
 #practice:fullscreen{border:0;border-radius:0;margin:0;height:100%}
 @media(max-width:770px){#practice{height:1050px}.methods code{font-size:11px}}
 /* Endpoint gallery. Only the active mechanism loads its 3D data. */
-#gallery{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;margin:14px auto 0}
+#gallery{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));max-width:910px;gap:7px;margin:14px auto 0}
 #gallery button{display:flex;flex-direction:column;min-width:0;height:auto;gap:4px;padding:6px 3px;border:1px solid var(--line);border-radius:8px;color:#3d4b61;font:600 11px/1.25 Inter,sans-serif}
 #gallery button span{display:grid;align-items:center;grid-template-columns:43fr 56fr;width:100%;gap:3px;position:relative}
 #gallery img{display:block;width:100%;aspect-ratio:172/194;object-fit:contain;pointer-events:none}
 #gallery img+img{aspect-ratio:224/194}
 #gallery button:hover{border-color:#90b6e9;background:#f5f9ff;color:var(--blue)}
 #gallery button[aria-pressed=true]{color:#115ba6;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue);background:#edf6ff}
-@media(max-width:850px){#gallery{grid-template-columns:repeat(5,minmax(0,1fr));max-width:520px}}
+@media(max-width:850px){#gallery{grid-template-columns:repeat(3,minmax(0,1fr));max-width:318px}}
 @media(max-width:480px){#gallery{gap:4px;margin-top:10px}#gallery button{padding:4px 2px;font-size:10px;gap:3px}#gallery button span{gap:1px}}
 
 /* Follow the selected trial without changing the recorded movement budget. */

@@ -2,7 +2,7 @@
 
 Interactive research homepage at [transformingbench.github.io](https://transformingbench.github.io/). Choose [English](https://transformingbench.github.io/?lang=en), [中文](https://transformingbench.github.io/?lang=zh) or [日本語](https://transformingbench.github.io/?lang=ja).
 
-The viewer features MP-10, MP-11, MP-17, MP-20, MP-29, MP-56, MP-57, MM-02A, NX-01 and NX-03. Select a thumbnail pair below the viewer to switch mechanisms while keeping the selected agent. The left image shows the robot and the right image shows its target form. The results table still covers all 50. The [full dataset](https://huggingface.co/datasets/shijz/TransformingBench) includes the archived trials and the replay builder. It is private during release preparation.
+The viewer features MP-10, MP-11, MP-17, MP-20, MP-56, MP-57, MM-02A, NX-01 and NX-03. Select a thumbnail pair below the viewer to switch mechanisms while keeping the selected agent. The left image shows the robot and the right image shows its target form. The results table still covers all 50. The [full dataset](https://huggingface.co/datasets/shijz/TransformingBench) includes the archived trials and the replay builder. It is private during release preparation.
 
 Select **GT** for a reference solution or an agent to follow its tool calls. **All tools** includes observations, X-ray views, picks, attempted moves and submission. **Moves only** skips to the charged commands. Selecting a mode keeps the current pose. The X-ray, Pick and Move buttons jump to the next occurrence. Arrow keys step through the timeline, Space toggles playback, and dragging changes the view. Pause and copy the URL to share a call, for example [MP-10 call 154](https://transformingbench.github.io/?task=MP-10&arm=a63&call=154#replay).
 
@@ -10,7 +10,7 @@ Select **GT** for a reference solution or an agent to follow its tool calls. **A
 
 Gold marks the joints being moved, red indicates a blocked attempt, and green indicates a focused observation. A blue crosshair marks the recorded pick coordinates. The player reconstructs the agent camera, transparency and pick hits from the recorded requests and the original mechanism. It adds highlights for the reader. The renders are illustrative, not original agent screenshots. A target requested by the agent appears in the main view during that call. The comparison panel appears only at the endpoints.
 
-Of 100 recorded agent trials shown here, 99 have full call histories. Kimi on MM-02A has an incomplete client log. Its 106 charged commands are replayed from the judge record without guessing the order of observations. Reference solutions have no agent observation stream. The player interpolates the saved poses and omits thinking time. Replay does not rerun the collision judge or affect the results.
+Of 91 recorded agent trials shown here, 90 have full call histories. Kimi on MM-02A has an incomplete client log. Its 106 charged commands are replayed from the judge record without guessing the order of observations. Reference solutions have no agent observation stream. The player interpolates the saved poses and omits thinking time. Replay does not rerun the collision judge or affect the results.
 
 ## Interactive tools
 

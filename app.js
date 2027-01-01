@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=10'
+import {words} from './words.js?v=12'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -350,7 +350,7 @@ function changeReplay(){
 }
 async function init(){
  translate()
- catalog=await fetch('catalog.json?v=10').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=12').then(r=>r.json())
  buildGallery()
  if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
   $('retired').hidden=false

@@ -1,6 +1,6 @@
 export const words={
 gallery:['Choose a mechanism by its robot and target forms','选择模型，左图为人形，右图为目标形态','ロボットと目標形態の画像から機構を選択'],
-selection:['This viewer features 10 of the 50 tasks.','官网精选 10 道题。','全50課題のうち10課題を掲載しています。'],
+selection:['This viewer features 9 of the 50 tasks.','官网精选 9 道题。','全50課題のうち9課題を掲載しています。'],
 more:['All 50 tasks on Hugging Face (private)','完整 50 题见 Hugging Face（暂未公开）','全50課題は Hugging Face へ（非公開）'],
 outside:['This task is outside the selection. Showing MP-10 instead.','该题未列入精选回放，当前展示 MP-10。','この課題は掲載対象外のため、MP-10 を表示しています。'],
 explore:['3D replay','3D 回放','3D リプレイ'],bench:['Benchmark','基准介绍','ベンチマーク'],results:['Results','评测结果','評価結果'],
