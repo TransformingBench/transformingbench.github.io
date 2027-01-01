@@ -1,4 +1,4 @@
-import {words} from './words.js?v=4'
+import {words} from './words.js?v=5'
 import {unpack,rig,viewport} from './scene.js?v=4'
 import {practice} from './practice.js?v=4'
 const $=id=>document.getElementById(id)
@@ -46,6 +46,37 @@ function playIcon(){
  $('play').setAttribute('aria-label',$('play').title)
 }
 const localizePractice=practice(t)
+function buildGallery(){
+ for(const id of Object.keys(catalog.tasks)){
+  const button=document.createElement('button')
+  button.type='button'
+  button.dataset.id=id
+  const pair=document.createElement('span')
+  for(const kind of ['robot','target']){
+   const img=document.createElement('img')
+   img.alt=''
+   img.src='assets/thumbs/'+id+'-'+kind+'.webp'
+   img.decoding='async'
+   pair.append(img)
+  }
+  button.append(pair,id)
+  button.onclick=()=>{
+   $('task').value=id
+   $('task').dispatchEvent(new Event('change'))
+   if($('player').getBoundingClientRect().top<0)
+    $('player').scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})
+  }
+  $('gallery').append(button)
+ }
+}
+function markSelection(){
+ for(const button of $('gallery').children){
+  const id=button.dataset.id
+  button.setAttribute('aria-pressed',String($('task').value===id))
+  button.title=id+' · '+catalog.tasks[id].title[L]
+  button.setAttribute('aria-label',button.title)
+ }
+}
 function translate(){
  document.documentElement.lang=langs[L]
  document.title='TransformingBench · '+t('tag')
@@ -58,6 +89,7 @@ function translate(){
  if(!catalog)return
  const p=$('attempt').value||query.get('attempt')
  select('task',Object.entries(catalog.tasks).map(([id,v])=>[id,id+' · '+v.title[L]]),$('task').value||query.get('task')||'MP-10')
+ markSelection()
  select('arm',[['gt',t('gt')],...Object.entries(catalog.agents)],$('arm').value||query.get('arm')||'gt')
  runs(p)
  select('angle',t('angles').map((a,i)=>[i,a]),angle)
@@ -141,12 +173,15 @@ function error(e){console.error(e);$('message').hidden=false;$('message').textCo
 async function load(){
  stop();url();n=0;log=null
  const id=$('task').value
+ markSelection()
  loader?.abort();const ctrl=loader=new AbortController()
  $('message').hidden=false;$('message').textContent=t('loading')
  try{
   if(!paint)paint=viewport($('live'))
   if(cacheId!==id){
-   const [buf,logs]=await Promise.all(['models','tracks'].map(k=>unpack(k+'/'+id+'.bin',ctrl.signal)))
+   // Keep stale, pre-correction UT-R10 poses out of browser caches.
+   const file=id+'.bin'+(id==='UT-R10'?'?rig=2':'')
+   const [buf,logs]=await Promise.all(['models','tracks'].map(k=>unpack(k+'/'+file,ctrl.signal)))
    if(ctrl.signal.aborted)return
    model?.dispose();model=rig(buf)
    // Distinguish different collision surfaces that share one translated part name.
@@ -219,7 +254,9 @@ $('copy').onclick=async()=>{
 }
 async function init(){
  translate()
- catalog=await fetch('catalog.json?v=3').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=5').then(r=>r.json())
+ buildGallery()
+ if(['UT10','UT-10','UTR10'].includes(query.get('task')?.toUpperCase()))query.set('task','UT-R10')
  if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
   $('retired').hidden=false
   query.delete('task');query.delete('arm');query.delete('attempt')

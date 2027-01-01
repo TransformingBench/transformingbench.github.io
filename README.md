@@ -2,7 +2,7 @@
 
 Interactive research homepage at [transformingbench.github.io](https://transformingbench.github.io/). Choose [English](https://transformingbench.github.io/?lang=en), [中文](https://transformingbench.github.io/?lang=zh) or [日本語](https://transformingbench.github.io/?lang=ja).
 
-The viewer features 11 tasks from the paper. The results table still covers all 50. The [full dataset](https://huggingface.co/datasets/shijz/TransformingBench) includes the archived trials and the replay builder. It is private during release preparation.
+The viewer features MP-10, MP-11, MP-17, MP-20, MP-29, MP-56, MP-57, MM-02A, UT-R10, NX-01 and NX-03. Select a thumbnail pair below the viewer to switch mechanisms while keeping the selected agent. The left image shows the robot and the right image shows its target form. The results table still covers all 50. The [full dataset](https://huggingface.co/datasets/shijz/TransformingBench) includes the archived trials and the replay builder. It is private during release preparation.
 
 Select a mechanism and **GT** to play a known reference solution. Choose an agent for recorded moves. Orange marks indicate blocked commands. The blocked counter advances to the next collision. Use the arrow keys to step, space to toggle playback, and drag the model to orbit. The right panel shows the target. To share a run, copy its URL after choosing the model and attempt.
 
