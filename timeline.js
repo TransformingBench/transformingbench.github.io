@@ -46,3 +46,22 @@ export function timeline(tools,key,track,includeTools){
 export function interpolate(step,f){
  return step.values.map(a=>a.slice(2,5).map((x,k)=>x+(a[k+5]-x)*f))
 }
+
+// Keep an exact distance at each charged command for random access. During a
+// move, only the moving axes change. Their distance can turn around mid-move.
+export function jointErrorAt({initialGap,goals},track,moves){
+ const distance=(id,x)=>Math.min(...goals[id].map(target=>Math.abs(x-target)))
+ const delta=(i,f)=>track[i].j.reduce((sum,id,k)=>{
+  const [from,to]=moves[i][k]
+  return sum+distance(id,from+(to-from)*f)-distance(id,from)
+ },0)
+ const gaps=[initialGap]
+ track.forEach((a,i)=>gaps.push(gaps[i]+(a.c?0:delta(i,1))))
+ return (step,f=1)=>{
+  const frame=step?.frame||0
+  const gap=step?.move&&!step.motion.c&&f<1
+    ?gaps[frame-1]+delta(frame-1,f)
+    :gaps[frame]
+  return 100*gap/initialGap
+ }
+}

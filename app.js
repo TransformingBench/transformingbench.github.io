@@ -1,5 +1,5 @@
-import {timeline,interpolate} from './timeline.js'
-import {words} from './words.js?v=9'
+import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
+import {words} from './words.js?v=10'
 import {unpack,rig,viewport} from './scene.js?v=9'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -115,7 +115,7 @@ function local(arr,original){
  if(!arr||!arr[L]||L===2&&arr[1]===arr[2]||/^[左右]?(躯干|胴体)$/.test(arr[L]))return arr?.[0]||original
  return arr[L].replace(/<[^>]*>/g,'')
 }
-let tools,steps=[],includeTools=true,withCalls=false,customAt=-1
+let tools,jointError,steps=[],includeTools=true,withCalls=false,customAt=-1
 const currentStep=()=>steps[Math.ceil(n)-1]
 const label=id=>local(model.labels[id],id)
 const jumpTypes={toXray:e=>e.name==='view'&&e.xray,toPick:e=>e.pick,toMove:e=>e.motion}
@@ -185,9 +185,7 @@ function readout(){
  if(blocked)$('collision').textContent=t('hit')+' · '+a.motion.c.map(x=>local(model.contact[x],x)).join(' ↔ ')
  $('outcome').classList.toggle('fail',!!meta&&!meta[1])
  $('outcome').textContent=!meta?t('ref'):t('final')+' · '+(meta[0]!=='submitted'?t(meta[0]):t(meta[1]?'ok':'fail'))
- $('jointErr').hidden=!meta
  $('jointErr').title=t('jointInfo')
- $('jointErr').textContent=meta?'JointErr '+meta[3].toFixed(2)+'%':''
  $('prev').disabled=k===0;$('next').disabled=k===steps.length
  $('seek').value=k
  $('ticks').style.setProperty('--p',100*n/steps.length+'%')
@@ -210,6 +208,8 @@ function render(){
  const goal=mid&&a.view?.subject==='target'
  model.track(goal?frames.gt:log)
  const f=n-k+1
+ const errorText='JointErr '+jointError(a,f).toFixed(2)+'%'
+ if($('jointErr').textContent!==errorText)$('jointErr').textContent=errorText
  const pos=goal?frames.gt.length:(a?.frame||0)-(a?.move?1-f:0)
  const cue=mid?{...a,shot:customAt===k?null:a.shot}:null
  if(cue?.move)cue.pivots=interpolate(a,f)
@@ -279,6 +279,7 @@ async function load(){
    cacheId=id;camera(0)
   }
   log=frames[armKey()]
+  jointError=jointErrorAt(task(),log,tools.data[armKey()].moves)
   customAt=-1
   setup()
   if(withCalls&&query.has('call'))n=Math.max(0,Math.min(steps.length,parseInt(query.get('call'),10)||0))
@@ -349,7 +350,7 @@ function changeReplay(){
 }
 async function init(){
  translate()
- catalog=await fetch('catalog.json?v=7').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=10').then(r=>r.json())
  buildGallery()
  if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
   $('retired').hidden=false
