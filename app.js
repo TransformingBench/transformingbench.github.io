@@ -1,4 +1,4 @@
-import {words} from './words.js?v=6'
+import {words} from './words.js?v=7'
 import {unpack,rig,viewport} from './scene.js?v=4'
 import {practice} from './practice.js?v=4'
 const $=id=>document.getElementById(id)
@@ -88,7 +88,7 @@ function translate(){
  if(!catalog)return
  const p=$('attempt').value||query.get('attempt')
  markSelection()
- select('arm',[['gt',t('gt')],...Object.entries(catalog.agents)],$('arm').value||query.get('arm')||'gt')
+ select('arm',[['gt',t('gt')],...Object.entries(catalog.agents).map(([id,name])=>[id,name+'@Max'])],$('arm').value||query.get('arm')||'gt')
  runs(p)
  select('angle',t('angles').map((a,i)=>[i,a]),angle)
  select('speed',[.25,.5,1,2,4,8].map(v=>[v,v+'×']),$('speed').value||1)
@@ -114,7 +114,7 @@ function local(arr,original){
 }
 function readout(){
  const k=Math.floor(n),a=log[k-1],blocked=!!a?.c,meta=task().runs[armKey()]
- $('current').textContent=k?t('live'):t('start')
+ $('current').textContent=n?t('live'):t('start')
  $('step').textContent=t('step')+' '+k+' / '+log.length
  $('spent').textContent=t('spent')+' '+(a?.s||0)+' / '+task().b
  $('joints').textContent=a?a.j.map(id=>local(model.labels[id],id)).join(' + '):taskId+' · '+task().v
@@ -123,20 +123,27 @@ function readout(){
  $('collision').title=blocked?a.c.join(' ↔ '):''
  $('note').hidden=blocked
  if(blocked)$('collision').textContent=t('hit')+' · '+a.c.map(x=>local(model.contact[x],x)).join(' ↔ ')
- $('jump').hidden=!meta
- $('jump').disabled=!log.some(x=>x.c)
- $('jump').textContent=t('blocked')+' '+log.slice(0,k).filter(a=>a.c).length+' / '+log.filter(a=>a.c).length
  $('outcome').classList.toggle('fail',!!meta&&!meta[1])
- $('outcome').textContent=!meta?t('ref'):t('final')+' · '+(meta[0]!=='submitted'?t(meta[0]):t(meta[1]?'ok':'fail')+' '+Number(meta[2].toFixed(3))+'%')
+ $('outcome').textContent=!meta?t('ref'):t('final')+' · '+(meta[0]!=='submitted'?t(meta[0]):t(meta[1]?'ok':'fail'))
+ $('jointErr').hidden=!meta
+ $('jointErr').title=t('jointInfo')
+ $('jointErr').textContent=meta?'JointErr '+meta[3].toFixed(2)+'%':''
  $('prev').disabled=k===0;$('next').disabled=k===log.length
  $('seek').value=k
  $('ticks').style.setProperty('--p',100*n/log.length+'%')
 }
-function render(both=false){
+function render(){
  if(!log)return
- if(both){
+ const middle=n>0&&n<log.length
+ const board=$('board')
+ if(middle!==board.classList.contains('solo')){
+   board.classList.toggle('solo',middle)
+   $('current').textContent=n?t('live'):t('start')
+ }
+ if(!middle){
    model.track(frames.gt)
-   paint(model,frames.gt.length,angle===0?.86:yaw,angle===0?.32:pitch,zoom,true)
+   const preview=n===0&&angle===0
+   paint(model,frames.gt.length,preview?.86:yaw,preview?.32:pitch,zoom,n===0)
    const a=$('live'),b=$('target')
    b.width=a.width;b.height=a.height
    b.getContext('2d').drawImage(a,0,0)
@@ -191,6 +198,7 @@ async function load(){
    cacheId=id;camera(0)
   }
   log=frames[armKey()]
+  model.track(log)
   $('seek').max=log.length
   $('ticks').replaceChildren()
   log.forEach((a,i)=>{
@@ -200,10 +208,10 @@ async function load(){
    $('ticks').append(el)
   })
   $('message').hidden=true
-  render(true);readout()
+  render();readout()
  }catch(e){if(!ctrl.signal.aborted)error(e)}
 }
-function resize(){if(log)render(true)}
+function resize(){if(log)render()}
 const pointers=new Map()
 let gap
 for(const canvas of [$('live'),$('target')]){
@@ -218,7 +226,7 @@ for(const canvas of [$('live'),$('target')]){
    gap=d
   }else{yaw-=(e.clientX-x)*.01;pitch=Math.min(1.57,Math.max(-1.57,pitch+(e.clientY-y)*.01))}
   angle=-1;$('angle').value=0
-  render(true)
+  render()
  }
  canvas.onwheel=e=>{
   if(!log)return
@@ -256,7 +264,7 @@ function changeReplay(){
 }
 async function init(){
  translate()
- catalog=await fetch('catalog.json?v=6').then(r=>r.json())
+ catalog=await fetch('catalog.json?v=7').then(r=>r.json())
  buildGallery()
  if(query.has('task')&&!Object.hasOwn(catalog.tasks,query.get('task'))){
   $('retired').hidden=false
@@ -280,7 +288,6 @@ async function init(){
  $('prev').onclick=()=>seek(Math.ceil(n)-1)
  $('next').onclick=()=>seek(Math.floor(n)+1)
  $('seek').oninput=e=>seek(Number(e.target.value))
- $('jump').onclick=()=>{if(log){const i=log.findIndex((a,i)=>a.c&&i>=n);seek(1+(i<0?log.findIndex(a=>a.c):i))}}
  $('angle').onchange=()=>{camera(+$('angle').value);resize()}
  $('reset').onclick=()=>{camera(0);resize()}
  $('full').onclick=async()=>{

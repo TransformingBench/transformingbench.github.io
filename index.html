@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=6">
-<script type="module" src="app.js?v=6"></script>
+<link rel="stylesheet" href="style.css?v=7">
+<script type="module" src="app.js?v=7"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -68,7 +68,7 @@
 </div>
 <div class="info">
 <div><strong id="step"></strong><span id="joints"></span></div>
-<div><span id="spent"></span><button id="jump" data-label="nextHit"></button><span id="outcome"></span></div>
+<div><span id="spent"></span><span id="outcome"></span><span id="jointErr" hidden></span></div>
 </div>
 <div class="controls">
 <button id="play" class="accent" data-label="play"><i data-i="play"></i></button>
@@ -85,7 +85,7 @@
 <section class="text wrap" id="benchmark">
 
 <h2 data-t="heading"></h2><p data-t="intro"></p>
-<div class="stats"><div><b>30</b><span data-t="adapted"></span></div><div><b>20</b><span data-t="original"></span></div><div><b>9</b><span data-t="models"></span></div><div><b>517</b><span data-t="runs"></span></div></div>
+<div class="stats"><div><b>30</b><span data-t="adapted"></span></div><div><b>20</b><span data-t="original"></span></div><div><b>9</b><span data-t="models"></span></div><div><b>&gt;400</b><span data-t="runs"></span></div></div>
 <p class="construction" data-t="construction"></p>
 <figure class="paths">
 <div class="sequence"><div class="source"><strong>MP-10</strong><span data-t="toy"></span></div>
