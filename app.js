@@ -1,6 +1,6 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
 import {words} from './words.js?v=18'
-import {unpack,rig,viewport} from './scene.js?v=9'
+import {unpack,rig,viewport} from './scene.js?v=10'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
 let preferred
@@ -328,7 +328,7 @@ async function load(){
   if(!paint)paint=viewport($('live'))
   if(cacheId!==id){
    const file=id+'.bin'
-   const [buf,logs,events]=await Promise.all(['models','tracks','actions'].map(k=>unpack(k+'/'+file+(k==='tracks'&&id==='MP-11'?'?orientation=2':k==='models'&&id==='MP-10'?'?guards=1':''),ctrl.signal)))
+   const [buf,logs,events]=await Promise.all(['models','tracks','actions'].map(k=>unpack(k+'/'+file+(k==='tracks'&&id==='MP-11'?'?orientation=2':k==='models'&&id==='MP-10'?'?guards=2':''),ctrl.signal)))
    if(ctrl.signal.aborted)return
    tools=JSON.parse(new TextDecoder().decode(events))
    model?.dispose();model=rig(buf,tools)

@@ -62,7 +62,7 @@ function set(node,a){
 }
 export function rig(buffer,tools){
  const size=new DataView(buffer).getUint32(0,true)
- const {parts,nv,ni,labels,contact}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)))
+ const {parts,nv,ni,labels,contact,midpoints=[]}=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,size)))
  const geom=new T.BufferGeometry(),p=new Float32Array(nv*3),n=new Int8Array(nv*3)
  const colors=new Uint8Array(nv*4),finish=new Uint8Array(nv*2),joint=new Uint16Array(nv),idx=new Uint32Array(ni)
  const nodes=parts.map(()=>new T.Object3D()),data=new Float32Array(nodes.length*16)
@@ -109,7 +109,13 @@ export function rig(buffer,tools){
  const veil=new T.Mesh(geom,ghost),shell=new T.Mesh(geom,material(false,true))
  shell.frustumCulled=false;shell.visible=false
  veil.frustumCulled=false;veil.visible=false
- const direct=new Set(tools.owner.map(x=>x[1]))
+ // Display-only sleeves inherit the tool highlights of the moving cover.
+ const owners=tools.owner.slice()
+ for(const [sleeve,cover] of midpoints){
+   const owner=tools.owner.find(([i])=>nodes[i].parent===nodes[cover])
+   owners.push([sleeve,...owner.slice(1)])
+ }
+ const direct=new Set(owners.map(x=>x[1]))
  let lastMark=''
  function highlight(cue){
   const key=cue?.key||''
@@ -120,7 +126,7 @@ export function rig(buffer,tools){
   veil.visible=!!cue?.ids.length&&!shell.visible
   if(cue){
    accent.set(cue.color)
-   for(const row of tools.owner){
+   for(const row of owners){
     const j=row[1],k=4*row[0],hit=cue.ids.includes(j)
     if(hit)flags[k]=.86
     else if(cue.move&&row.some((id,i)=>i&&cue.ids.includes(id)))flags[k]=.28
@@ -164,6 +170,9 @@ export function rig(buffer,tools){
        node.scale.lerp(v().fromArray(b,8),frac)
      }
    }
+   // Both share the same parent. Follow the interpolated displacement,
+   // including partial moves, without adding samples to the recorded track.
+   for(const [sleeve,cover] of midpoints)nodes[sleeve].position.copy(nodes[cover].position).multiplyScalar(.5)
    nodes[0].updateMatrixWorld(true)
    box.makeEmpty()
    for(const [node,local] of boxes)box.union(temp.copy(local).applyMatrix4(node.matrixWorld))
