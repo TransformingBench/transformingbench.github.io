@@ -28,7 +28,9 @@ For local preview, serve the root over HTTP with `python3 -m http.server --bind 
 
 The [benchmark repository](https://github.com/JingzheShi/TransformingBench) is currently private. The [citation section](https://transformingbench.github.io/#citation) includes a copyable [BibTeX entry](citation.bib). The paper link is pending. This website contains display assets for research visualization. The evaluation harness and private records are separate. Product names and marks belong to their respective owners.
 
-The [construction pipeline](https://transformingbench.github.io/#pipeline), [visual scoring examples](https://transformingbench.github.io/#evaluation) and [analysis figures](https://transformingbench.github.io/#analysis) use panels from the paper. Click a panel to inspect it at full resolution. Captions are available in English, Chinese and Japanese.
+The [construction diagrams](https://transformingbench.github.io/#pipeline) trace Video2Sim and original task generation separately. Each diagram shows how review leads back to revision. The SVGs in [assets/flows](assets/flows/) are available in all three languages.
+
+The worked examples, [visual scoring examples](https://transformingbench.github.io/#evaluation) and [analysis figures](https://transformingbench.github.io/#analysis) use panels from the paper. Click a panel to inspect it at full resolution. Captions are available in English, Chinese and Japanese.
 
 The page layout takes inspiration from [PRISM-Physics](https://open-prism.github.io/PRISM-Physics/). All transformation examples are rendered from TransformingBench.
 

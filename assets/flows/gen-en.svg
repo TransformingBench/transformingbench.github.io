@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1440" viewBox="0 0 500 720" lang="en" role="img" aria-labelledby="name desc">
+<title id="name">Gen · Task generation · 20 NX tasks</title>
+<desc id="desc">Design brief Specify two forms and a skill Choose a robot and its target. Decide what requires order or coordination. Design agent Map parts across forms Give each part a role in both forms. Compare layouts and support points. Design agent Build a working mechanism Plan how parts take turns sharing space. Check the path in 444 configurations. Independent review agent Challenge the design Probe shortcuts and missing supports. Replay both blocked and legal moves. Blind pilot agent Try the task without the solution Use only public tools and target views. Trace shortcuts and unexpected blocks. Revise geometry and test again Use review and pilot traces Human selection Freeze the design and reference path</desc>
+<style>
+text{font-family:Arial,"Noto Sans CJK SC","PingFang SC",sans-serif}
+.art{fill:none;stroke:#087c71;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.solid{fill:#087c71}.soft{fill:#b5e9de}.warm{stroke:#c26524}.wash{fill:#edfaf6}
+</style>
+<rect width="500" height="720" fill="white"/>
+<rect x="1" y="1" width="498" height="718" rx="16" fill="white" stroke="#d8e3ee" stroke-width="1.5"/>
+<path fill="#edfaf6" d="M2 64V17Q2 2 17 2H483Q498 2 498 17V64Z"/>
+<rect x="18" y="15" width="34" height="34" rx="9" fill="#087c71"/>
+
+<text x="35" y="39" fill="white" font-size="20" font-weight="700" text-anchor="middle">B</text>
+<text x="63" y="40" fill="#075f59" font-size="23" font-weight="700" text-anchor="start">Gen · Task generation</text>
+<text x="480" y="37" fill="#087c71" font-size="15" font-weight="600" text-anchor="end">20 NX tasks</text>
+<path d="M27 114v56" stroke="#087c71" stroke-width="1.8"/><path d="M22 166h10l-5 8z" fill="#087c71"/>
+<circle cx="27" cy="98" r="14" fill="#edfaf6" stroke="#087c71" stroke-width="1.6"/>
+<text x="27" y="103" fill="#075f59" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<g class="art" transform="translate(47 84)"><g class="soft"><path d="M8 23h21l-2 16H10zM11 10h15v10H11zM3 23h5v19H3zm26 0h5v19h-5zM11 40h6v19H8v-5h3zm9 0h6v14h3v5h-9z"/></g><path d="M15 14h7M12 28h13M38 34h10m-4-4 4 4-4 4"/>
+<path d="M65 11v34H51L65 14m3 9 11 21H68z" class="soft"/><path d="M50 49h32l-7 7H56Z" class="solid"/><path d="M48 61q4-4 9 0t9 0 9 0 8 0"/></g>
+<text x="143" y="89" fill="#087c71" font-size="12.5" font-weight="700" text-anchor="start">DESIGN BRIEF</text>
+<text x="143" y="114" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">Specify two forms and a skill</text>
+<text x="143" y="136" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Choose a robot and its target. Decide</text>
+<text x="143" y="156" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">what requires order or coordination.</text>
+<path d="M49 171h403" stroke="#e5ebf2"/>
+<path d="M27 218v56" stroke="#087c71" stroke-width="1.8"/><path d="M22 270h10l-5 8z" fill="#087c71"/>
+<circle cx="27" cy="202" r="14" fill="#edfaf6" stroke="#087c71" stroke-width="1.6"/>
+<text x="27" y="207" fill="#075f59" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<g class="art" transform="translate(47 188)"><rect x="3" y="9" width="23" height="12" rx="3" class="soft"/><rect x="3" y="30" width="23" height="12" rx="3" fill="white"/><rect x="3" y="51" width="23" height="12" rx="3" class="soft"/>
+<path d="M27 15C45 15 36 37 55 37m-5-4 5 4-5 3M27 36c14 0 10-21 28-21m-5-3 5 3-5 3M27 57h28m-5-4 5 4-5 3"/>
+<path d="M60 20 68 9h12l-7 11zM59 32h22v9H59zM59 52h21l-7 10h-9z" class="soft"/></g>
+<text x="143" y="193" fill="#087c71" font-size="12.5" font-weight="700" text-anchor="start">DESIGN AGENT</text>
+<text x="143" y="218" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">Map parts across forms</text>
+<text x="143" y="240" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Give each part a role in both forms.</text>
+<text x="143" y="260" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Compare layouts and support points.</text>
+<path d="M49 275h403" stroke="#e5ebf2"/>
+<path d="M27 322v56" stroke="#087c71" stroke-width="1.8"/><path d="M22 374h10l-5 8z" fill="#087c71"/>
+<circle cx="27" cy="306" r="14" fill="#edfaf6" stroke="#087c71" stroke-width="1.6"/>
+<text x="27" y="311" fill="#075f59" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<g class="art" transform="translate(47 292)"><path d="M5 54h74v7H5z" class="soft"/><path d="M11 52V19h9v33m4-18h51v6H24z" class="wash"/>
+<path d="M67 34A52 52 0 0 0 44 7" stroke-dasharray="3 4"/><path d="M72 28 67 34l-5-5" class="warm"/>
+<path d="m14 36 30-26 6 7-31 24z" class="soft"/><circle cx="16" cy="36" r="5" fill="white"/>
+<rect x="50" y="34" width="13" height="19" rx="2" class="solid"/><path class="warm" d="M50 25h23m-4-4 4 4-4 4"/></g>
+<text x="143" y="297" fill="#087c71" font-size="12.5" font-weight="700" text-anchor="start">DESIGN AGENT</text>
+<text x="143" y="322" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">Build a working mechanism</text>
+<text x="143" y="344" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Plan how parts take turns sharing space.</text>
+<text x="143" y="364" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Check the path in 444 configurations.</text>
+<path d="M49 379h403" stroke="#e5ebf2"/>
+<path d="M27 426v56" stroke="#087c71" stroke-width="1.8"/><path d="M22 478h10l-5 8z" fill="#087c71"/>
+<circle cx="27" cy="410" r="14" fill="#edfaf6" stroke="#087c71" stroke-width="1.6"/>
+<text x="27" y="415" fill="#075f59" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<g class="art" transform="translate(47 396)"><path d="M12 36h8c9 0 7-19 17-19h24M20 36c9 0 7 19 17 19h24m-5-4 5 4-5 4m0-46 5 4-5 4"/>
+<circle cx="11" cy="36" r="7" class="soft"/><circle cx="72" cy="17" r="9" class="warm" fill="#fff1dc"/><path d="m69 14 6 6m0-6-6 6" class="warm"/>
+<circle cx="72" cy="55" r="9" class="wash"/><path d="m67 55 3 3 6-6"/></g>
+<text x="143" y="401" fill="#087c71" font-size="12.5" font-weight="700" text-anchor="start">INDEPENDENT REVIEW AGENT</text>
+<text x="143" y="426" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">Challenge the design</text>
+<text x="143" y="448" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Probe shortcuts and missing supports.</text>
+<text x="143" y="468" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Replay both blocked and legal moves.</text>
+<path d="M49 483h403" stroke="#e5ebf2"/>
+<path d="M27 530v56" stroke="#087c71" stroke-width="1.8"/><path d="M22 582h10l-5 8z" fill="#087c71"/>
+<circle cx="27" cy="514" r="14" fill="#edfaf6" stroke="#087c71" stroke-width="1.6"/>
+<text x="27" y="519" fill="#075f59" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<g class="art" transform="translate(47 500)"><rect x="3" y="8" width="77" height="48" rx="5" class="wash"/><path d="M3 18h77M10 13h1m5 0h1m-7 32 12-13 13 9 10-15M27 63h30M42 56v7"/>
+<path d="m56 30 19 10-8 3 4 6-5 3-4-7-6 5z" fill="white"/>
+<circle cx="22" cy="32" r="3" class="solid"/><circle cx="35" cy="41" r="3" class="solid"/><circle cx="45" cy="26" r="4" fill="#fff0da" class="warm"/></g>
+<text x="143" y="505" fill="#087c71" font-size="12.5" font-weight="700" text-anchor="start">BLIND PILOT AGENT</text>
+<text x="143" y="530" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">Try the task without the solution</text>
+<text x="143" y="552" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Use only public tools and target views.</text>
+<text x="143" y="572" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">Trace shortcuts and unexpected blocks.</text>
+<path d="M27 590V654" stroke="#087c71" stroke-width="1.8"/>
+ <path d="M22 649h10l-5 8z" fill="#087c71"/>
+ <path d="M451 613h19q12 0 12-12V214q0-12-12-12h-13" fill="none" stroke="#c36321" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M459 196v12l-9-6z" fill="#c36321"/>
+ <path d="M456 514h26M456 410h26" fill="none" stroke="#c36321" stroke-width="2" stroke-dasharray="5 4"/>
+ <rect x="48" y="590" width="403" height="47" rx="9" fill="#fff4e8"/>
+ <path d="M80 622h-8a9 9 0 0 1 0-18h12m-5-5 5 5-5 5" stroke="#b45c20" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="99" y="609" fill="#994a1b" font-size="15.5" font-weight="700" text-anchor="start">Revise geometry and test again</text>
+<text x="99" y="627" fill="#924f27" font-size="13.5" font-weight="400" text-anchor="start">Use review and pilot traces</text>
+<rect x="10" y="658" width="480" height="52" rx="9" fill="#edfaf6"/>
+ <circle cx="35" cy="684" r="14" fill="#087c71"/><path d="M29 684l4 4 8-9" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="677" fill="#087c71" font-size="12" font-weight="700" text-anchor="start">HUMAN SELECTION</text>
+<text x="61" y="699" fill="#075f59" font-size="17" font-weight="700" text-anchor="start">Freeze the design and reference path</text>
+</svg>

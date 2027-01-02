@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1440" viewBox="0 0 500 720" lang="zh" role="img" aria-labelledby="name desc">
+<title id="name">Video2Sim · 30 道实物改编题</title>
+<desc id="desc">输入 对照说明书与变形视频 从多个视角追踪同一零件， 借助反向变形推断被遮挡的转轴。 建模 agent 还原关节树 定位转轴和滑轨。区分哪些关节独立 运动，哪些部件会跟随其他零件。 建模 agent 搭建仿真模型 拟合刚性零件与碰撞体， 把视频动作转成可执行指令。 自动检查 回放 444 种配置 覆盖三档难度，验证双向变形、 碰撞回滚及受阻后的恢复。 独立复核 agent 对照实物复查运动 逐帧核对关键姿态，尝试交换顺序 或让多个关节同时运动。 修正轴位或碰撞面 保留可行的替代路径 人工选定 固定模型与参考路径</desc>
+<style>
+text{font-family:Arial,"Noto Sans CJK SC","PingFang SC",sans-serif}
+.art{fill:none;stroke:#2464b5;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.solid{fill:#2464b5}.soft{fill:#cde3ff}.warm{stroke:#c26524}.wash{fill:#edf5ff}
+</style>
+<rect width="500" height="720" fill="white"/>
+<rect x="1" y="1" width="498" height="718" rx="16" fill="white" stroke="#d8e3ee" stroke-width="1.5"/>
+<path fill="#edf5ff" d="M2 64V17Q2 2 17 2H483Q498 2 498 17V64Z"/>
+<rect x="18" y="15" width="34" height="34" rx="9" fill="#2464b5"/>
+
+<text x="35" y="39" fill="white" font-size="20" font-weight="700" text-anchor="middle">A</text>
+<text x="63" y="40" fill="#17467d" font-size="23" font-weight="700" text-anchor="start">Video2Sim</text>
+<text x="480" y="37" fill="#2464b5" font-size="15" font-weight="600" text-anchor="end">30 道实物改编题</text>
+<path d="M27 114v56" stroke="#2464b5" stroke-width="1.8"/><path d="M22 166h10l-5 8z" fill="#2464b5"/>
+<circle cx="27" cy="98" r="14" fill="#edf5ff" stroke="#2464b5" stroke-width="1.6"/>
+<text x="27" y="103" fill="#17467d" font-size="15" font-weight="700" text-anchor="middle">1</text>
+<g class="art" transform="translate(47 84)"><path d="M3 23q12-5 21 1 9-6 21-1v37q-12-4-21 1-9-5-21-1z" fill="white"/>
+<path d="M24 25v35m-15-9h9m-9 4h7m13-3h10m-9 4h7"/>
+<path d="M9 32h9v7h-4v6H9z" class="soft"/>
+<rect x="30" y="9" width="51" height="35" rx="5" class="wash"/><path d="M30 16h51M30 37h51M36 9v7m8-7v7m8-7v7m8-7v7m8-7v7m7-7v7M36 37v7m8-7v7m8-7v7m8-7v7m8-7v7m7-7v7" opacity=".55"/><path class="solid" d="M51 21v11l11-5.5Z"/></g>
+<text x="143" y="89" fill="#2464b5" font-size="12.5" font-weight="700" text-anchor="start">输入</text>
+<text x="143" y="114" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">对照说明书与变形视频</text>
+<text x="143" y="136" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">从多个视角追踪同一零件，</text>
+<text x="143" y="156" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">借助反向变形推断被遮挡的转轴。</text>
+<path d="M49 171h403" stroke="#e5ebf2"/>
+<path d="M27 218v56" stroke="#2464b5" stroke-width="1.8"/><path d="M22 270h10l-5 8z" fill="#2464b5"/>
+<circle cx="27" cy="202" r="14" fill="#edf5ff" stroke="#2464b5" stroke-width="1.6"/>
+<text x="27" y="207" fill="#17467d" font-size="15" font-weight="700" text-anchor="middle">2</text>
+<g class="art" transform="translate(47 188)"><path d="M42 17v12H16v18m26-18h26v18M16 47h13m39 0H55"/>
+<rect x="28" y="4" width="28" height="16" rx="4" class="soft"/>
+<rect x="5" y="42" width="22" height="15" rx="4" fill="white"/>
+<rect x="57" y="42" width="22" height="15" rx="4" fill="white"/>
+<circle cx="16" cy="49.5" r="3.7" class="solid"/><path d="M62 50h12m-3-3 3 3-3 3"/>
+<path class="warm" d="M6 62a14 14 0 0 0 21-3l-5 1m5-1 1 5M55 63h25m-4-3 4 3-4 3"/></g>
+<text x="143" y="193" fill="#2464b5" font-size="12.5" font-weight="700" text-anchor="start">建模 agent</text>
+<text x="143" y="218" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">还原关节树</text>
+<text x="143" y="240" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">定位转轴和滑轨。区分哪些关节独立</text>
+<text x="143" y="260" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">运动，哪些部件会跟随其他零件。</text>
+<path d="M49 275h403" stroke="#e5ebf2"/>
+<path d="M27 322v56" stroke="#2464b5" stroke-width="1.8"/><path d="M22 374h10l-5 8z" fill="#2464b5"/>
+<circle cx="27" cy="306" r="14" fill="#edf5ff" stroke="#2464b5" stroke-width="1.6"/>
+<text x="27" y="311" fill="#17467d" font-size="15" font-weight="700" text-anchor="middle">3</text>
+<g class="art" transform="translate(47 292)"><g class="soft"><path d="m7 25 19-10 18 9-19 10z"/><path d="m7 25 18 9v24L7 49z"/><path d="m25 34 19-10v25L25 58z"/></g>
+<g class="warm" fill="#fff1dc"><path d="m45 33 17-9 16 8-17 10z"/><path d="m45 33 16 9v17l-16-8z"/><path d="m61 42 17-10v18l-17 9z"/></g>
+<path stroke-dasharray="3 4" d="M45 7v54M7 11l59 30"/><circle cx="44.5" cy="33" r="4" class="solid"/></g>
+<text x="143" y="297" fill="#2464b5" font-size="12.5" font-weight="700" text-anchor="start">建模 agent</text>
+<text x="143" y="322" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">搭建仿真模型</text>
+<text x="143" y="344" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">拟合刚性零件与碰撞体，</text>
+<text x="143" y="364" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">把视频动作转成可执行指令。</text>
+<path d="M49 379h403" stroke="#e5ebf2"/>
+<path d="M27 426v56" stroke="#2464b5" stroke-width="1.8"/><path d="M22 478h10l-5 8z" fill="#2464b5"/>
+<circle cx="27" cy="410" r="14" fill="#edf5ff" stroke="#2464b5" stroke-width="1.6"/>
+<text x="27" y="415" fill="#17467d" font-size="15" font-weight="700" text-anchor="middle">4</text>
+<g class="art" transform="translate(47 396)"><path d="M12 26a32 24 0 0 1 58-1l-9-2m9 2 1-9M72 46a32 24 0 0 1-58 1l9 2m-9-2-1 9"/>
+<g class="soft"><rect x="10" y="31" width="17" height="12" rx="3"/><rect x="34" y="31" width="17" height="12" rx="3"/><rect x="58" y="31" width="17" height="12" rx="3"/></g>
+<path d="m14 37 3 3 6-6m39 3 3 3 6-6"/><path class="warm" d="m40 34 5 6m0-6-5 6"/></g>
+<text x="143" y="401" fill="#2464b5" font-size="12.5" font-weight="700" text-anchor="start">自动检查</text>
+<text x="143" y="426" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">回放 444 种配置</text>
+<text x="143" y="448" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">覆盖三档难度，验证双向变形、</text>
+<text x="143" y="468" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">碰撞回滚及受阻后的恢复。</text>
+<path d="M49 483h403" stroke="#e5ebf2"/>
+<path d="M27 530v56" stroke="#2464b5" stroke-width="1.8"/><path d="M22 582h10l-5 8z" fill="#2464b5"/>
+<circle cx="27" cy="514" r="14" fill="#edf5ff" stroke="#2464b5" stroke-width="1.6"/>
+<text x="27" y="519" fill="#17467d" font-size="15" font-weight="700" text-anchor="middle">5</text>
+<g class="art" transform="translate(47 500)"><rect x="3" y="10" width="56" height="44" rx="4" class="wash"/>
+<path d="M11 46V26h6v13h11V18h5M8 17h9" stroke-dasharray="2 3"/>
+<path d="M16 45V32l10-10h9v21H16" class="soft"/><path d="m60 48 16 16" stroke-width="7"/>
+<circle cx="51" cy="37" r="17" fill="white" stroke-width="3"/><path d="M42 37h18m-9-9v18" opacity=".65"/><circle cx="51" cy="37" r="5" class="warm" fill="#fff6e7"/></g>
+<text x="143" y="505" fill="#2464b5" font-size="12.5" font-weight="700" text-anchor="start">独立复核 agent</text>
+<text x="143" y="530" fill="#182f49" font-size="18.5" font-weight="700" text-anchor="start">对照实物复查运动</text>
+<text x="143" y="552" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">逐帧核对关键姿态，尝试交换顺序</text>
+<text x="143" y="572" fill="#42566c" font-size="15" font-weight="400" text-anchor="start">或让多个关节同时运动。</text>
+<path d="M27 590V654" stroke="#2464b5" stroke-width="1.8"/>
+ <path d="M22 649h10l-5 8z" fill="#2464b5"/>
+ <path d="M451 613h19q12 0 12-12V214q0-12-12-12h-13" fill="none" stroke="#c36321" stroke-width="2" stroke-dasharray="5 4"/>
+ <path d="M459 196v12l-9-6z" fill="#c36321"/>
+ <path d="M456 514h26M456 410h26" fill="none" stroke="#c36321" stroke-width="2" stroke-dasharray="5 4"/>
+ <rect x="48" y="590" width="403" height="47" rx="9" fill="#fff4e8"/>
+ <path d="M80 622h-8a9 9 0 0 1 0-18h12m-5-5 5 5-5 5" stroke="#b45c20" fill="none" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="99" y="609" fill="#994a1b" font-size="15.5" font-weight="700" text-anchor="start">修正轴位或碰撞面</text>
+<text x="99" y="627" fill="#924f27" font-size="13.5" font-weight="400" text-anchor="start">保留可行的替代路径</text>
+<rect x="10" y="658" width="480" height="52" rx="9" fill="#edf5ff"/>
+ <circle cx="35" cy="684" r="14" fill="#2464b5"/><path d="M29 684l4 4 8-9" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="61" y="677" fill="#2464b5" font-size="12" font-weight="700" text-anchor="start">人工选定</text>
+<text x="61" y="699" fill="#17467d" font-size="17" font-weight="700" text-anchor="start">固定模型与参考路径</text>
+</svg>

@@ -298,6 +298,13 @@ footer a{margin-left:auto;white-space:nowrap}
 .examples>div{padding:14px 17px;background:#f0faf6;color:#146449;border-left:3px solid #26986d}
 .examples>div+div{background:#fff6f1;color:#a33e18;border-color:#e57a4e}
 .examples p{margin:5px 0 0;font-size:14px}
+#pipeline h3+.pair .paper-figure{margin-top:10px}
+.flows{gap:18px}
+.flows .paper-figure a,.flows .paper-figure img{border-radius:15px}
+.flows .paper-figure figcaption{margin:10px 6px 0}
+@media(min-width:721px) and (max-width:850px){
+ .flows{grid-template-columns:1fr;max-width:530px;margin:auto}
+}
 #plotChoice{display:flex;justify-content:center;gap:5px;flex-wrap:wrap;margin:0 auto 23px}
 #plotChoice button{font-size:14px;font-weight:550;padding:0 16px;color:var(--muted)}
 #plotChoice button[aria-pressed=true]{background:#e8f2ff;color:#155fa4}

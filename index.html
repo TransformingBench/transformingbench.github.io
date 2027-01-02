@@ -16,8 +16,8 @@
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/mark.svg">
 <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=18">
-<script type="module" src="app.js?v=19"></script>
+<link rel="stylesheet" href="style.css?v=20">
+<script type="module" src="app.js?v=20"></script>
 </head>
 <body>
 <header><div class="wrap nav">
@@ -129,6 +129,21 @@
 <section class="wrap research" id="pipeline">
 <h2 data-t="pipeline"></h2>
 <p data-t="pipeLead"></p>
+<div class="pair flows">
+ <figure class="paper-figure" id="video2sim">
+  <a data-flow="video" href="assets/flows/video-en.svg" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-video">
+   <img src="assets/flows/video-en.svg" alt="Video2Sim" width="1000" height="1440" loading="lazy">
+  </a>
+  <figcaption id="desc-video"><span data-t="videoFlow"></span></figcaption>
+ </figure>
+ <figure class="paper-figure" id="generation">
+  <a data-flow="gen" href="assets/flows/gen-en.svg" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-gen">
+   <img src="assets/flows/gen-en.svg" alt="Task generation" width="1000" height="1440" loading="lazy">
+  </a>
+  <figcaption id="desc-gen"><span data-t="genFlow"></span></figcaption>
+ </figure>
+</div>
+<h3 data-t="mechanismExamples"></h3>
 <div class="pair"><figure class="paper-figure" id="fig-adapt">
  <a href="assets/paper/adapt.png" target="_blank" rel="noopener" data-label="enlarge" aria-describedby="desc-adapt">
   <img src="assets/paper/adapt.png" alt="Figure 2a" loading="lazy" width="972" height="1380">

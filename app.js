@@ -1,5 +1,5 @@
 import {timeline,interpolate,jointErrorAt} from './timeline.js?v=10'
-import {words} from './words.js?v=18'
+import {words} from './words.js?v=20'
 import {unpack,rig,viewport} from './scene.js?v=10'
 const $=id=>document.getElementById(id)
 const query=new URLSearchParams(location.search),langs=['en','zh','ja']
@@ -146,6 +146,11 @@ function rankModels(){
 function translate(){
  document.documentElement.lang=langs[L]
  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=t(el.dataset.t))
+ for(const link of document.querySelectorAll('[data-flow]')){
+  const file='assets/flows/'+link.dataset.flow+'-'+langs[L]+'.svg'
+  link.href=file
+  link.querySelector('img').src=file
+ }
  document.querySelectorAll('[data-lang]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.lang===langs[L]))
  document.querySelectorAll('[data-label]').forEach(el=>{el.title=t(el.dataset.label);el.setAttribute('aria-label',el.title)})
  if(navigator.maxTouchPoints)$('note').lastElementChild.textContent=t('touch')

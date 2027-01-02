@@ -1,7 +1,10 @@
 export const words={
 pipelineNav:['Pipeline','构建流程','作成工程'],
-pipeline:['Agentic Task Construction Pipeline','agent 如何构建变形任务','エージェントによる課題作成'],
-pipeLead:['Our agents start with either a physical toy or a pair of proposed shapes. In both cases, the same rigid parts must form the robot and its target. A second agent tests the mechanism and looks for other ways to transform it.','一种路线从实物玩具出发，另一种从设想的两种形态出发。负责建模的 agent 要让同一套刚性零件组成起始和目标形态。另一个 agent 独立检查机构，尝试找出不同的变形路径。','出発点は実物の玩具、または設計したい二つの形態です。作成エージェントは同じ剛体部品で両方の形態を組み立てます。別のエージェントが機構を検証し、他の変形手順を探します。'],
+pipeline:['Agentic Task Construction Pipelines','两条 agent 出题流程','エージェントによる二つの課題作成フロー'],
+pipeLead:['Video2Sim recovers how a physical toy moves. Task generation starts with two shapes and asks how the same parts could form both. The orange arrows show how feedback changes a draft. Review and pilot rounds varied by task.','Video2Sim 从视频还原实物玩具的运动。原创题生成从两种形态出发，设计一套能在两者之间变换的机构。橙色箭头标出反馈如何回到建模和设计环节。不同题目的复核和盲测轮次有所不同。','Video2Sim では実物の玩具の動きを動画から復元します。オリジナル課題では、同じ部品で二つの形態を実現する機構を設計します。橙色の矢印は修正の流れです。審査と試行の回数は課題により異なります。'],
+videoFlow:['Video2Sim · A modeling agent fits parts and joints to footage. When the simulated motion differs from the toy, review sends the discrepancy back for another fit.','Video2Sim · 建模 agent 根据视频拟合零件和关节。仿真动作与实物不符时，复核 agent 指出有偏差的姿态，交回建模环节调整。','Video2Sim · モデリングエージェントが動画から部品と関節を復元します。実物と動きが異なる箇所は、審査結果をもとに修正します。'],
+genFlow:['Task generation · A design agent builds a working mechanism. Reviewers try alternate orders, and blind trials reveal which obstacles a solver can bypass.','原创题生成 · 设计 agent 搭建机构。复核 agent 尝试换序，盲测轨迹则揭示哪些障碍可以绕开。','オリジナル課題の生成 · 設計エージェントが機構を構築します。審査では操作の順序を変え、試行ではどの障害を回避できるかを調べます。'],
+mechanismExamples:['Two examples from the paper','论文中的两个机构案例','論文に掲載した二つの機構の例'],
 adaptFig:['Video2Sim · On MPM-14, tracking the head and crest reveals a shorter route. Three moves reach the same pose as the five in the reference path.','视频转仿真 · 追踪 MPM-14 的头部和头冠后，agent 发现一条更短的路径。参考路径中的五次移动，用三次就能到达同一姿态。','動画からシミュレーションへ。MPM-14 の頭と飾りの動きを追うと、参照経路の 5 操作と同じ姿勢に 3 操作で到達できました。'],
 designFig:['Original design · On NX-17, the mast support and hydrofoil need the same space. Sliding the support first lets the foil swing clear.','原创设计 · NX-17 的桅杆支座与水翼需要占用同一片空间。先滑动支座，水翼才有空间转过。','独自設計。NX-17 のマスト支持部と水中翼は同じ空間を使います。支持部を先にずらすと翼を回せます。'],
 harder:['How blind trials guide revisions','如何用盲测改题','試行結果を設計に反映する'],
